@@ -1,0 +1,111 @@
+<div class="containers loginpage" style="background: linear-gradient(to left, #eeeef6 50%, #fff 50%);">
+    <div class="row vh-100 m-0 align-items-center">
+        <div class="col-md-6 text-end pe-0">
+            <img src="../assets/images/cfvector.png" class="w-75">
+        </div>
+        <div class="col-md-6" >
+            <div class="card">
+                <!-- <img class="text-center" src="../assets/images/lg-logo.png" class="lg-logo mb-3"> -->
+                <div class="text-center"><img src="../assets/images/lg-logo.png" class="loginLogoimg"></div>
+                <div class="text-center fw-bold mt-4">
+                    <h1>Display Tracking System</h1>
+                    <!-- <h6>Please Enter UserName and Password</h6>
+                    <p class="signIn">Display Tracking System</p> -->
+                </div>
+
+                <!-- <form #loginForm="ngForm" (ngSubmit)="Log_in(loginForm)">
+                    <div class="row">
+                        <div class="col">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3">
+                                        <label for="loginId" class="form-label">User Id</label>
+                                        <span class="text-danger">*</span>
+                                        <input name="loginId" #loginId="ngModel" ngModel class="form-control"
+                                            required="required" placeholder="User Id">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-3">
+                                        <label for="exampleInputPassword1" class="form-label">Password</label>
+                                        <span class="text-danger">*</span>
+                                        <input name="password" type="password" #password="ngModel" ngModel
+                                            class="form-control" required="required" placeholder="********">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: auto; bottom: 20;" *ngIf="!loading"></div>
+                    <img src="../../../assets/images/spinner.gif"  style="height: 80px;margin-left: 35%;bottom: 20;" *ngIf="loading" />
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-item active">
+                                    <button
+                                      type="submit" style="width: 100%;" class="btn btn-primary mb-2 px-5 py-2" >Login</button>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form> -->
+
+                <!-- <div class="forgotpassword">
+                    <span class="spamstyle" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                        data-bs-target="#exampleModal">Forgot your password?</span>
+                </div> -->
+                <!-- <div class="invalidform text-center mt-2" *ngIf="errorMessage && (loginId.invalid  && password.invalid)">
+                    <span >Invalid Username or Password</span>
+                </div> -->
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Forgot Password</h4>
+                <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <!-- <form #formgetPassword="ngForm" (ngSubmit)="forgetPassword(formgetPassword)">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="mb-3">
+                            <input type="email" ngModel #email="ngModel" class="form-control"
+                                   [class.is-invalid]="email.invalid && email.touched"
+                                   placeholder="Enter Email Address" name="email" required email
+                                   style="padding-left: 10px;" />
+                            <div *ngIf=" email.invalid && email.touched" class="invalid-feedback">
+                                <div *ngIf="email.errors?.['required']">Email is required.</div>
+                                <div *ngIf="email.errors?.['email']">Invalid email address.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-primary" >Forgot your Password?</button>
+                        </div>
+                    </div>
+                </div>
+            </form> -->
+        </div>
+    </div>
+
+    <!-- <div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+        <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+    </div>
+
+    <div class="d-flex justify-content-center loaderDiv" *ngIf="Newloading">
+        <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+    </div> -->

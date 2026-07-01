@@ -1,0 +1,359 @@
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">AM Product Mapping</div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" (click)="export()">Export Excel</button>
+        <button (click)="resetAddDisplayModelForm()" class="AddbulkPolicy mx-1 btn btn-primary" data-bs-toggle="modal"
+          data-bs-target="#AddDisplayPolicy">Add
+          Product Mapping</button>
+      </div>
+    </div>
+    <div class="search-filters">
+      <form [formGroup]="searchAMForm" (ngSubmit)="OnSearchGridData()">
+        <div class="row m-0 py-2">
+          <div class="col-md-3">
+            <label class="form-label">Branch</label>
+            <!-- <select (change)="GetAMNameSaerch($event)" formControlName="SearchBranch" class="form-control">
+                <option value=0>Select Branch</option>
+                <option [value]="item?.ID" *ngFor="let item of BranchDropdown">{{item?.VALUE}}
+                </option>
+              </select> -->
+            <ng-select [items]="BranchDropdown" (change)="GetAMNameSaerch($event)" [searchFn]="custom"
+              bindLabel="BRANCHCODE" bindValue="ID" placeholder="Select Product" formControlName="SearchBranch"
+              [clearable]="true" (clear)="this.searchAMForm.get('SearchBranch')?.setValue(0)">
+            </ng-select>
+
+
+          </div>
+
+
+          <div class="col-md-3">
+            <label class="form-label">AM Name</label>
+            <!-- <select formControlName="SearchAM" class="form-control">
+                  <option value=0>Select AM</option>
+                  <option [value]="item?.ID" *ngFor="let item of AMNameDropdown">{{item?.NAME}}
+                  </option>
+                </select> -->
+            <ng-select [items]="AMNameDropdown" [searchFn]="customfn" bindLabel="NAME" bindValue="ID"
+              placeholder="Select AM" formControlName="SearchAM" [clearable]="true"
+              (clear)="this.searchAMForm.get('SearchAM')?.setValue(0)">
+            </ng-select>
+          </div>
+          <!-- <div class="col-md-3">
+            <label class="form-label">Channel </label>
+            <ng-select [items]="ChannelNameDropdown" [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+              placeholder="Select Channel" formControlName="SearchChannel" [clearable]="true"
+              (clear)="this.searchAMForm.get('SearchChannel')?.setValue(0)">
+            </ng-select>
+          </div> -->
+
+
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-primary search-button">Search</button>
+            <button (click)="Clear()" type="submit" class="btn btn-primary search-button cancel-btn ms-2">Clear</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="search-filters">
+      <div  class="col-md-12 p-0  grid-details">
+        <div class="example-header">
+          <mat-form-field>
+            <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+          </mat-form-field>
+        </div>
+        <div    class="example-container mat-elevation-z8 diplay-table">
+          <mat-table [dataSource]="dataSource" matSort>
+
+            <!-- Branch Column -->
+            <ng-container matColumnDef="BILL_TO_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Name </mat-header-cell>
+           
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}"> {{row.BILL_TO_NAME?.length > 20 ? (row.BILL_TO_NAME | slice:0:12) + '...' : row.BILL_TO_NAME }} </mat-cell>
+            </ng-container>
+
+            <!-- Branch Type Column -->
+            <ng-container matColumnDef="BILL_TO_CODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Code </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="PRODUCT_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Product </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_NAME}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> AM </mat-header-cell>
+              <mat-cell *matCellDef="let row"> </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="AM_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> AM Name </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.AM_NAME}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="BRANCHCODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Branch </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="APPLY_DATE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Apply Date </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.APPLY_DATE}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="END_DATE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> End Date </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.END_DATE}} </mat-cell>
+            </ng-container>
+
+
+
+
+            <ng-container matColumnDef="ID">
+              <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+              <mat-cell *matCellDef="let row">
+                <div class="d-flex">
+                  <span (click)="OnView(row)"><img src="../assets/images/eye.png" class="cursor-pointer"></span>
+                  <span (click)="OnEdit(row)"><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                  <span (click)="OnDelete(row)"><img src="../assets/images/trash.png" class="cursor-pointer"></span>
+                </div>
+              </mat-cell>
+              <td mat-footer-cell *matFooterCellDef></td>
+            </ng-container>
+
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+            <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+          </mat-table>
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+          showFirstLastButtons></mat-paginator>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+            [showTotalPages]="3" showFirstLastButtons>
+          </mat-paginator>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Add AM Product Mapping Modal -->
+<div class="modal fade" id="AddDisplayPolicy" tabindex="-1" aria-labelledby="AddDisplayPolicy" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="AddDisplayPolicy">{{AdtTitle}} Product Mapping</h5>
+        <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal" (click)="searchProducts.value = '';searchProducts.value = ''"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+      <form [formGroup]="AddAMMappingform" (ngSubmit)="OnAddAmProductMapping()">
+        <div class="modal-body">
+          <div class="row">
+
+            <div class="col-md-6 mobile-mt-10">
+              <label class="form-label">Branch<sup>*</sup></label>
+              <!-- <select (change)="GetBillTocode($event)"
+                  [ngStyle]="{'border-color': this.AddBranchF?.invalid &&  this.AddBranchF?.touched?'#ed2626':'#E0E2E7'}"
+                  formControlName="AddBranch" class="form-control">
+                  <option disabled value=''>Select Branch </option>
+                  <option *ngFor="let item of BranchDropdown" [value]="item.ID">{{ item.VALUE }}</option>
+
+                </select> -->
+              <ng-select [items]="BranchDropdownForm" (change)="GetBillTocode($event)" [searchFn]="custom"
+                bindLabel="BRANCHCODE" bindValue="ID" placeholder="Select Branch" formControlName="AddBranch"
+                [clearable]="true"  (clear)="OnClearBranch()">
+              </ng-select>
+              <div class="invalidform" *ngIf="AddBranchF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddBranchF?.errors?.['required']">
+                  Branch Name Is Required.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 mobile-mt-10">
+              <label class="form-label">AM Name<sup>*</sup></label>
+              <!-- <select
+                  [ngStyle]="{'border-color': this.AddAMNameF?.invalid &&  this.AddAMNameF?.touched?'#ed2626':'#E0E2E7'}"
+                  formControlName="AddAMName" class="form-control">
+                  <option disabled value="">Select AM Name</option>
+                  <option *ngFor="let item of AMNameDropdown" [value]="item.ID">{{ item.NAME }}</option>
+
+                </select> -->
+
+              <ng-select [items]="AMNameDropdowns" [searchFn]="customfn" bindLabel="NAME" bindValue="ID" (change)="onAMChange(AddBranchF?.value, this.AddAMMappingform.controls['AddAMName'].value )"
+                placeholder="Select AM Name" formControlName="AddAMName" [clearable]="true" [selectableGroup]="true"
+                [closeOnSelect]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="AddAMNameF?.invalid &&isAddDisplayFormSubmitted ">
+                <span *ngIf="AddAMNameF?.errors?.['required']">
+                  AM Name Is Required.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label mb-0">Bill to Code <sup>*</sup></label>
+
+              <!-- <select
+                    [ngStyle]="{'border-color': this.AddBilltoCodeF?.invalid &&  this.AddBilltoCodeF?.touched?'#ed2626':'#E0E2E7'}"
+                    formControlName="AddBilltoCode" class="form-control">
+                    <option value="">Select Bill to Code </option>
+                    <option *ngFor="let item of BilltoCodeDropdown" [value]="item.ID">{{ item.VALUE }}</option>
+                  </select> -->
+                  <input type="text" id="searchBillCode" #searchBillCode (input)="searchBillCode.value = searchBillCode.value"  class="searchTextDrop form-control bg-white border-1 mb-1" placeholder="Search"/>
+              <div class="multi_select_dropdown">
+                <div id="add">
+                  <div class="multi_col" *ngFor="let item of BilltoCodeDropdown | filter:searchBillCode.value">
+                  <input 
+    *ngIf="this.AdtTitle==='Update'" 
+    type="checkbox" 
+    (change)="BilltoCode($event, item?.BILL_TO_CODE)"
+    [checked]="selectedBillIDs.includes(item?.BILL_TO_CODE)"   [disabled]="selectedBillIDs.length > 0 && !selectedBillIDs.includes(item?.BILL_TO_CODE)">
+
+                      <input *ngIf="this.AdtTitle==='Add'" type="checkbox"   (change)="BilltoCode($event, item?.BILL_TO_CODE)"
+                      [checked]="Checkedsss(item?.BILL_TO_CODE)"
+                      [disabled]="isProgrammaticallyChecked(item?.BILL_TO_CODE)"
+                      >
+                    <span>{{item?.VALUE}}</span>
+                  </div>
+
+                </div>
+              </div>
+              <!-- <ng-select [items]="BilltoCodeDropdown"
+                  [searchFn]="customSearchFn"
+                  bindLabel="VALUE"
+                  bindValue="ID"
+                  [multiple]="true"
+
+                  placeholder="Select BilltoCode"
+                  formControlName="AddBilltoCode">
+                  </ng-select> -->
+
+              <div class="invalidform" *ngIf="showBilltocodeError">
+                Bill to Code Is Required.
+              </div>
+              <!-- <div class="invalidform" *ngIf="AddBilltoCodeF?.invalid && isAddDisplayFormSubmitted">
+                      <span *ngIf="AddBilltoCodeF?.errors?.['required']">
+                    Bill to Code Is Required.
+                      </span>
+                    </div> -->
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label mb-0">Product<sup>*</sup></label>
+              <!-- <mat-select  [multiple]="true"  [ngStyle]="{'border-color': this.AddProductF?.invalid &&  this.AddProductF?.touched?'#ed2626':'#E0E2E7'}"
+               formControlName="AddProduct" placeholder="Select Product" class="form-control">
+               <mat-option [value]="item.ID" *ngFor="let item of ProductDropdown">{{item.VALUE}}</mat-option>
+               </mat-select> -->
+               <input type="text" class="searchTextDrop form-control bg-white border-1 mb-1" id="searchProducts"
+               #searchProducts placeholder="Search" (input)="searchProducts.value = searchProducts.value"  />
+              <div class="multi_select_dropdown">
+                <div id="btnadd">
+                  <div class="multi_col" *ngFor="let item of ProductDropdown | filter:searchProducts.value">
+                    <input type="checkbox" (change)="onCheckboxChange($event, item?.ID)" [checked]="isChecked(item?.ID)">
+                    <span>{{item?.VALUE}}</span>
+                  </div>
+                </div>
+              </div>
+              <!-- <ng-select [items]="ProductDropdown"
+               [searchFn]="customSearchFn"
+               bindLabel="VALUE"
+               bindValue="ID"
+               [multiple]="true"
+               placeholder="Select Product"
+               formControlName="AddProduct">
+               </ng-select> -->
+              <!-- <mat-form-field>
+                <input type="text" matInput [formControl]="AddProductF" [placeholder]="'Select Product'"  [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayProduct">
+                  <mat-option *ngFor="let item of ProductDropdown" [value]="item">
+                    {{ item.VALUE }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field> -->
+              <div class="invalidform" *ngIf="showProducteorror">
+                Product Name Is Required.
+              </div>
+              <!-- <div class="invalidform" *ngIf="AddProductF?.invalid && isAddDisplayFormSubmitted">
+                  <span *ngIf="AddProductF?.errors?.['required']">
+                    Product Name Is Required.
+                  </span>
+                </div> -->
+            </div>
+
+            <!-- <div class="col-md-6 mt-3">
+                <label class="form-label">Model<sup>*</sup></label>
+                <select
+                  [ngStyle]="{'border-color': this.AddModalF?.invalid &&  this.AddModalF?.touched?'#ed2626':'#E0E2E7'}"
+                  formControlName="AddModal" class="form-control">
+                  <option value="">Select Model </option>
+                  <option *ngFor="let item of ModelDropdown" [value]="item.ID">{{ item.VALUE }}</option>
+
+                </select>
+                <div class="invalidform" *ngIf="AddModalF?.invalid && isAddDisplayFormSubmitted">
+                  <span *ngIf="AddModalF?.errors?.['required']">
+                    Model Name Is Required.
+                  </span>
+                </div>
+              </div> -->
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Apply Date <sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': this.AddApplyDateF?.invalid &&  this.AddApplyDateF?.touched?'#ed2626':'#E0E2E7'}"
+                (change)="onStartDateChange($event)" onkeydown="return false" onkeydown="return false"
+                formControlName="AddApplyDate" type="date" class="form-control" placeholder="Enter Branch Code" />
+              <div class="invalidform" *ngIf="AddApplyDateF?.invalid && isAddDisplayFormSubmitted ">
+                <span *ngIf="AddApplyDateF?.errors?.['required']">
+                  Apply date Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">End Date <sup>*</sup></label>
+              <input [min]="minToDate"
+                [ngStyle]="{'border-color': this.AddEndDateF?.invalid &&  this.AddEndDateF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddEndDate" type="date" class="form-control" onkeydown="return false" />
+              <div class="invalidform" *ngIf="AddEndDateF?.invalid && isAddDisplayFormSubmitted ">
+                <span *ngIf="AddEndDateF?.errors?.['required']">
+                  End date Is Required.
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button *ngIf="this.AdtTitle==='Add'" type="submit" class="btn btn-primary mw-100">Add</button>
+          <button *ngIf="this.AdtTitle==='Update'" type="submit" class="btn btn-primary mw-100">Update</button>
+          <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+            data-bs-dismiss="modal">close</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+

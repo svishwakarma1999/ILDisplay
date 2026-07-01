@@ -1,0 +1,78 @@
+<!-- *ngIf="isLogintrueShowNavbar" -->
+
+<!--------------------------------------------- For UMS ------------------------------------------->
+ <div class="sidebar" [class.sidebar-close]="openSidebar" *ngIf="this.auth.isAuthenticated()">
+    <div class="logo-details">
+      <div class="{{!openSidebar?'logo':'logo2'}}" ></div>
+    </div>
+    <ul   class="{{!openSidebar?'nav-links':'nav-links mt-5'}}" id="na  v-links">
+      <li *ngFor="let item of sideBarMenu" #itemEl routerLinkActive="active">
+        <div *ngIf="item?.subMenus?.length == 0" class="dropdown-title">
+          <a style="padding-right: 10px;" [routerLink]="[item?.routing]">
+            <i class='fa fa-minus'></i>
+            <span class="link_name">{{item?.name}} </span>
+          </a>
+        </div>
+        <div *ngIf="item.subMenus?.length > 0" class="dropdown-title" (click)="showSubmenu(itemEl)">
+          <a style="padding-right: 10px;">
+            <i class='fa fa-plus'></i>
+            <span class="link_name">{{item?.name}}</span>
+          </a>
+          <i class='fa fa-chevron-down'></i>
+        </div>
+        <ul class="sub-menu" [class.blank]="item?.subMenus?.length == 0">
+          <li *ngFor="let item_sub of item?.subMenus" routerLinkActive="active">
+            <a [routerLink]="[item_sub?.routing]">{{item_sub?.name}}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+</div>
+<!----------------------------------------------- END --------------------------------------------->
+
+
+<!-- [ngClass]="isLogintrueShowNavbar == true?'home-section':'home-section1'" -->
+<section  class="{{this.auth.isAuthenticated()?'home-section':''}}" >
+  <div class="home-header" *ngIf="this.auth.isAuthenticated()">
+    <div class="{{!openSidebar?'hamburger-menu':'hamburger-menu'}}" (click)="toggleSide()">
+      <!-- <input type="checkbox" id="checkbox-hamburger-menu" [(ngModel)]="openSidebar"/> -->
+      <label class="label-hamburger-menu" for="checkbox-hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </label>
+    </div>
+      <div class="container d-flex align-items-center justify-content-end">
+        <div class="notification">
+          <img src="../assets/images/notification.png">
+          <!-- <span class="noti-number">10</span> -->
+        </div>
+        <div id="topnav" class="welcome text-right">
+
+          <div class="user-profile d-flex align-items-center">
+            <img src="../assets/images/dummy.png">
+            <div >
+              <span class="user d-block w-100 m-0"> <b> {{this.http.getUserName() ===undefined?'Not Available':this.http.getUserName()}}</b></span>
+              <span class="user d-block w-100 m-0" > {{this.http.getUserType()}}</span>
+              <!-- <span class="user d-block w-100 m-0"> {{userType}}</span> -->
+            </div>
+          </div>
+
+            <div class="dropdown">
+              <button class="btn btn-secondary dropdown-toggle header-drop" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#667085" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+                </svg>
+              </button>
+              <ul class="dropdown-menu header-menu-nav" aria-labelledby="dropdownMenuButton1" style="transform: translate(0px, 42px) !important;">
+                <li><a class="dropdown-item" (click)="logout()" title="Logout">Logout</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  <div class="home-view">
+    <router-outlet></router-outlet>
+   </div>
+</section>

@@ -1,0 +1,44 @@
+<!-- pagination.component.html -->
+<div class="pagination-container">
+  
+  <div class="pagination-info">
+    Items per page: {{((pageIndex - 1) * pageSize) + 1}} - 
+    {{pageIndex * pageSize > totalItems ? totalItems : pageIndex * pageSize}} 
+    of {{totalItems}} items
+  </div>
+  
+  <div class="pagination-controls">
+    <button 
+      [disabled]="pageIndex === 1" 
+      (click)="previousPage()"
+      class="page-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+      </svg>
+    </button>
+
+    <div class="page-numbers">
+      <ng-container *ngFor="let page of pageNumbers">
+        <button 
+          *ngIf="page !== '...'; else ellipsis"
+          [class.active]="page === pageIndex"
+          (click)="goToPage(page)"
+          class="page-btn">
+          {{page}}
+        </button>
+        <ng-template #ellipsis>
+          <span class="ellipsis">...</span>
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <button 
+      [disabled]="pageIndex === totalPages" 
+      (click)="nextPage()"
+      class="page-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+      </svg>
+    </button>
+  </div>
+</div>

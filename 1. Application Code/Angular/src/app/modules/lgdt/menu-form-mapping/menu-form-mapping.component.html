@@ -1,0 +1,199 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">Menu vs Form Mapping</div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn">Excel Export</button>
+      </div>
+    </div>
+      <div class="search-filters">
+
+        <form [formGroup]="searchMenuForm" (ngSubmit)="OnSearchGridData()">
+          <div class="row m-0 py-2">
+            <div class="col-md-3">
+              <label class="form-label">Menu</label>
+              <!-- <select formControlName="SearchMenu" class="form-control">
+                <option value="">All</option>
+                <option [value]="item?.id" *ngFor="let item of Menudropdown">{{item?.value}}
+                </option>
+              </select> -->
+              <ng-select [items]="Menudropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="value"
+              bindValue="ID"
+              placeholder="All"
+              formControlName="SearchMenu" [clearable]="true">
+              </ng-select>
+            </div>
+
+
+            <div class="col-md-3">
+                <label class="form-label">Child Menu</label>
+             
+
+                <ng-select [items]="Menudropdown"
+                [searchFn]="customSearchFn"
+                bindLabel="value"
+                bindValue="ID"
+                placeholder="All"
+                formControlName="SearchChildMenu" [clearable]="true">
+                </ng-select>
+              </div>
+
+            <div class="col-md-3">
+               <button type="submit" class="btn btn-primary search-button">Find</button>
+           </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="search-filters">
+
+        <form [formGroup]="SaveMenuMappingForm" (ngSubmit)="SaveMenuRollMapping()">
+          <div class="row m-0 py-2">
+
+                  <div class="col-md-3">
+                    <label class="form-label">Select Menu<sup>*</sup></label>
+                    <!-- <select
+                      [ngStyle]="{'border-color': this.SaveMenuF?.invalid &&  this.SaveMenuF?.touched?'#ed2626':'#E0E2E7'}"
+                      formControlName="SaveMenu" class="form-control">
+                      <option value="">Select Menu </option>
+                      <option *ngFor="let item of Menudropdown" [value]="item.id">{{ item.value }}</option>
+                    </select> -->
+
+                    <ng-select [items]="Menudropdown"
+                    [searchFn]="customSearchFn"
+                    bindLabel="value"
+                    bindValue="ID"
+                    placeholder="Select Menu "
+                    formControlName="SaveMenu" [clearable]="true">
+                    </ng-select>
+                    <div class="invalidform" *ngIf="SaveMenuF?.invalid && isAddDisplayFormSubmitted">
+                      <span *ngIf="SaveMenuF?.errors?.['required']">
+                     Menu Name Is Required.
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">Child Menu<sup>*</sup></label>
+
+                    <!-- <select
+                      [ngStyle]="{'border-color': this.SaveChildMenuF?.invalid &&  this.SaveChildMenuF?.touched?'#ed2626':'#E0E2E7'}"
+                      formControlName="SaveChildMenu" class="form-control">
+                      <option value="">Select Child Menu</option>
+                      <option *ngFor="let item of ChildDropdown" [value]="item.id">{{ item.value }}</option>
+                    </select> -->
+
+                    <ng-select [items]="Menudropdown"
+                    [searchFn]="customSearchFn"
+                    bindLabel="value"
+                    bindValue="ID"
+                    placeholder="Select Child Menu"
+                    formControlName="SaveChildMenu" [clearable]="true">
+                    </ng-select>
+
+                    <div class="invalidform" *ngIf="SaveChildMenuF?.invalid && isAddDisplayFormSubmitted">
+                        <span *ngIf="SaveChildMenuF?.errors?.['required']">
+                          Child Menu Name Is Required.
+                        </span>
+                      </div>
+                  </div>
+
+
+
+              <div class="col-md-3">
+                <label class="form-label">Display Sequence</label>
+                <input
+                      [ngStyle]="{'border-color': this.SaveDispSequenceF?.invalid &&  this.SaveDispSequenceF?.touched?'#ed2626':'#E0E2E7'}"
+                      formControlName="SaveDispSequence" type="text" class="form-control" placeholder="Enter Sequence Number" />
+
+              </div>
+
+
+
+              <div class="col-md-1">
+                <label class="form-label d-block w-100">Status</label>
+                <input style="width: 20px; height: 20px;" formControlName="SaveStatus" type="checkbox" placeholder="Enter Header Code" />
+
+              </div>
+
+              <div class="col-md-1">
+                <button type="submit" class="btn btn-primary search-button">Save</button>
+
+              </div>
+
+
+
+
+          </div>
+
+        </form>
+      </div>
+
+
+
+      <div class="search-filters">
+        <div class="col-md-12 p-0  grid-details">
+              <div class="example-header">
+                <mat-form-field>
+                  <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+                </mat-form-field>
+              </div>
+              <div class="example-container mat-elevation-z8">
+                <mat-table [dataSource]="dataSource" matSort>
+                  <!-- Branch Column -->
+                  <ng-container matColumnDef="SNO">
+                    <mat-header-cell  *matHeaderCellDef mat-sort-header>S.No.</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.HEADER_CODE}} </mat-cell>
+                  </ng-container>
+
+
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="MENU">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Menu</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.GTM_CODE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="CHILD_MENU">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Child Menu</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="SEQ">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Display Sequence</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="STATUS">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                  <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                </mat-table>
+
+                <mat-paginator [pageSizeOptions]="[10]"></mat-paginator>
+              </div>
+            </div>
+          </div>
+
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+

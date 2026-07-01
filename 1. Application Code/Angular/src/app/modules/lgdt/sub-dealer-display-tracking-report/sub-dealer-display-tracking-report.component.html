@@ -1,0 +1,230 @@
+<div class="container ">
+  <div class="container-fluid p-0">
+    <div class="d-flex align-items-center justify-content-between pt-2">
+      <div class="pageheading">Sub Dealer Display Tracking Report</div>
+      <div>
+        <button class=" mx-1 btn btn-primary export-btn" (click)="export()">Excel Export</button>
+      </div>
+    </div>
+    <div class="search-filters">
+      <!-- <span class="overtext">Search</span> -->
+      <form [formGroup]="searchdearReportForm" (ngSubmit)="OnSearchGridData()">
+        <div class="row m-0 p-0">
+          <div class="col-md-3 search-col">
+            <label class="form-label">Branch</label>
+            <ng-select [items]="BranchDropdown"
+            (change)="GetDistributorName($event)"
+            [searchFn]="branchsearch"
+            bindLabel="BRANCHCODE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="SearchBranch" [clearable]="true" (clear)="OnBranhclr()">
+            </ng-select>
+          </div>
+          <div class="col-md-3 search-col">
+            <label class="form-label">Distributor</label>
+            <ng-select [items]="BilltoCodeDropdown"
+            [searchFn]="customSearchFn"
+            bindLabel="VALUE"
+            bindValue="BILL_TO_CODE"
+            placeholder="All"
+            formControlName="SearchDistributor" [clearable]="true" (clear)="this.searchdearReportForm.get('SearchDistributor')?.setValue(0)">
+            </ng-select>
+          </div>
+          <!-- <div class="col-md-3 search-col">
+            <label class="form-label">Channel</label>
+            <ng-select [items]="ChannelDropdown"
+            [searchFn]="customSearchFn"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="SearchChannel" [clearable]="true" (clear)="this.searchdearReportForm.get('SearchChannel')?.setValue(0)">
+            </ng-select>
+          </div> -->
+           <div class="col-md-3 search-col">
+            <label class="form-label">Product </label>
+            <ng-select [items]="ProductDropdown"
+            [searchFn]="customSearchFn"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="SearchProduct" [clearable]="true" (clear)="this.searchdearReportForm.get('SearchProduct')?.setValue(0)">
+            </ng-select>
+          </div>
+          <div class="col-md-3 search-col">
+            <label class="form-label"> Start Date</label>
+            <input formControlName="SearchStartDate" type="date" class="form-control" />
+          </div>
+
+          <div class="col-md-3 search-col">
+            <label class="form-label"> End Date</label>
+            <input formControlName="SearchEndDate" type="date" class="form-control" />
+          </div>
+          <div class="col-md-3 search-col">
+              <button type="submit" class="btn btn-primary search-button">Search</button>
+              <button  type="submit" class="btn btn-primary search-button cancel-btn ms-2"v (click)="Clear()">Clear</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+
+    <div class="search-filters">
+      <div class="col-md-12 p-0  grid-details">
+            <div class="example-header">
+              <mat-form-field>
+                <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+              </mat-form-field>
+            </div>
+            <div   class="example-container mat-elevation-z8 diplay-table">
+              <mat-table [dataSource]="dataSource" matSort>
+                <!-- Branch Column -->
+                <ng-container matColumnDef="BRANCH" width="100px">
+                  <mat-header-cell  *matHeaderCellDef mat-sort-header>Branch</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.BRANCH}} </mat-cell>
+                </ng-container>
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="PRODUCT">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Product</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.PRODUCT}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DISTRIBUTORNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Distributor Name</mat-header-cell>
+                   <mat-cell *matCellDef="let row" matTooltip="{{row.DISTRIBUTORNAME}}">
+                    {{ row.DISTRIBUTORNAME.length > 25 ? (row.DISTRIBUTORNAME| slice:0:25) + '...' : row.DISTRIBUTORNAME }}
+                  </mat-cell>
+                </ng-container>
+
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="MODEL">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Model</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                  </ng-container>
+
+                <!-- Branch Type Column -->
+                <ng-container matColumnDef="APPROVAL_QTY">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Approval Qty</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.APPROVAL_QTY}} </mat-cell>
+                </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="DISPLAYSELLIN">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Display sell in</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DISPLAYSELLIN}} </mat-cell>
+                  </ng-container>
+
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="APPR_VS_SELL_IN">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Appr vs Sell in</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.APPR_VS_SELL_IN}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="APPROVAL_DATE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Approval Date</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.APPROVAL_DATE?.split('T')[0]}} </mat-cell>
+                </ng-container>
+
+
+
+                 <!-- Channel Column -->
+                 <!-- <ng-container matColumnDef="SUBDEALERNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Dealer Name</mat-header-cell>
+                  <mat-cell *matCellDef="let row" matTooltip="{{row.SUBDEALERNAME}}">
+                    {{ row.SUBDEALERNAME.length > 15 ? (row.SUBDEALERNAME| slice:0:15) + '...' : row.SUBDEALERNAME }}
+                  </mat-cell>
+                </ng-container> -->
+
+                 <!-- Channel Column -->
+                 <!-- <ng-container matColumnDef="SELL_THRO_TO_SUB_DEALER">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sell Thru to Sub Dealer</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SELL_THRO_TO_SUB_DEALER}} </mat-cell>
+                </ng-container> -->
+
+
+                 <!-- Channel Column -->
+                 <!-- <ng-container matColumnDef="SELL_IN_VS_SELL_THRU">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sell in vs Sell Thru</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SELL_IN_VS_SELL_THRU}} </mat-cell>
+                </ng-container> -->
+
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DISPLAY_STATUS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Display Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.DISPLAY_STATUS}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="BILLING_VS_DISPLAY_STATUS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Billing vs Display Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.BILLING_VS_DISPLAY_STATUS}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DISPLAY_DFI_PER">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Display DFI%</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.DISPLAY_DFI_PER}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DFI_POLICY">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>DFI Policy %</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.DFI_POLICY}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="SHORT_EXCESS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Short/Excess Signal</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SHORT_EXCESS}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="EOL">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>EOL</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> <span [ngClass]="{ 'text-red': row.EOL === 'Red', 'text-green': row.EOL === 'Green' }"></span>
+                  </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <!-- <ng-container matColumnDef="SELL_THRU">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sell Thru</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SELL_THRU}} </mat-cell>
+                </ng-container> -->
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DEBIT_ALERT_STATUS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Debit Alert Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.DEBIT_ALERT_STATUS}} </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+              </mat-table>
+
+              <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+              showFirstLastButtons></mat-paginator>
+
+              <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+                [showTotalPages]="3" showFirstLastButtons>
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+
+
+  </div>
+</div>
+
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+

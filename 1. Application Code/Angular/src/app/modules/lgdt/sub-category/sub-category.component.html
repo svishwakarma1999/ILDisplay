@@ -1,0 +1,147 @@
+
+<div *ngIf="!loading" class="jumbotron">
+    <div class="d-flex align-items-center justify-content-between p-2">
+      <div class="pageheading">Sub Category</div>
+      <div>
+        <button  class="btn btn-primary export-btn mx-2">Export Excel</button>
+          <button  class="btn btn-primary" (click)="Reset()">Add Sub Category</button>
+      </div>
+    </div>
+    <div class="search-filters mx-3">
+      <div class="col-md-12 p-0  grid-details">
+            <div class="example-header">
+              <mat-form-field>
+                <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+              </mat-form-field>
+            </div>
+            <div class="example-container mat-elevation-z8">
+              <mat-table [dataSource]="dataSource" matSort>
+                <!-- Branch Column -->
+                <ng-container matColumnDef="ROW_NUMBER">
+                  <mat-header-cell  *matHeaderCellDef mat-sort-header>S.No.</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.ROW_NUMBER}} </mat-cell>
+                </ng-container>
+  
+                <!-- Branch Type Column -->
+                <ng-container matColumnDef="CATEGORYNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Category Name</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.CATEGORYNAME}} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="SUBCAT_NAME">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Category Name</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.SUBCAT_NAME}} </mat-cell>
+                  </ng-container>
+  
+                <!-- Channel Column -->
+                <ng-container matColumnDef="SUB_CAT_CODE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Category Code</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SUB_CAT_CODE}} </mat-cell>
+                </ng-container>
+  
+                <!-- Channel Column -->
+                <ng-container matColumnDef="SUB_CAT_DES">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Category Description</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SUB_CAT_DES}} </mat-cell>
+                </ng-container>
+  
+  
+  
+                <!-- Channel Column -->
+                <ng-container matColumnDef="USE_FLAG">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row" ><span [ngClass]="row.USE_FLAG === 'Y' ? 'active-status' : 'inactive-status'">{{row.USE_FLAG==="Y"? "Active":"In-Active"}}</span> </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="CATEGORYID">
+                  <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                  <mat-cell *matCellDef="let row"><div class="d-flex">
+                    <span (click)="updatecategory(row)"><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                    </div></mat-cell>
+                  <td mat-footer-cell *matFooterCellDef></td>
+                </ng-container>
+  
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+              </mat-table>
+              <mat-paginator [pageSizeOptions]="[10]"></mat-paginator>
+            </div>
+          </div>
+        </div>
+  </div>
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{AddEditFlag=="Add"?"Add":"Update"}} Sub Category</h5>
+          <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form [formGroup]="AddCategoryForm" >
+          <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Category<sup>*</sup></label>
+                <ng-select [items]="CategoryDropdown"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select Cateogry"
+                formControlName="Category" [clearable]="true">
+                </ng-select>
+        
+              <div class="invalidform" *ngIf="CategoryNameF?.invalid && SubmCategory">
+                <span *ngIf="CategoryNameF?.errors?.['required']">
+                   Category Name Is Required.
+                </span>
+              </div>
+              </div>
+            <div class="form-group">
+              <label class="form-label">Sub Category Name <sup>*</sup></label>
+              <input  formControlName="SubCategory" type="text" class="form-control"  [ngStyle]="{'border-color': this.getCategoryName?.invalid &&  this.getCategoryName?.touched?'#ed2626':'#E0E2E7'}" >
+            </div>
+            <div class="invalidform" *ngIf="getCategoryName?.invalid && SubmCategory">
+              <span *ngIf="getCategoryName?.errors?.['required']">
+                Sub Category Name Is Required.
+              </span>
+            </div>
+            <div class="form-group mt-2">
+              <label class="form-label">Sub Category Code <sup>*</sup></label>
+              <input  formControlName="CategoryCode" type="text" class="form-control" [ngStyle]="{'border-color': this.getCatgoryCodeF?.invalid &&  this.getCatgoryCodeF?.touched?'#ed2626':'#E0E2E7'}" >
+            </div>
+            <div class="invalidform" *ngIf="getCatgoryCodeF?.invalid && SubmCategory">
+              <span *ngIf="getCatgoryCodeF?.errors?.['required']">
+                Sub Category Code Is Required.
+              </span>
+            </div>
+            <div class="form-group mt-2">
+              <label class="form-label">Sub Category Description <sup>*</sup></label>
+              <input  formControlName="CategoryDesc" type="text" class="form-control" [ngStyle]="{'border-color': this.getCategoryDescF?.invalid &&  this.getCategoryDescF?.touched?'#ed2626':'#E0E2E7'}">
+              <span style="color: red; font-size: 14px;"
+                > Sub Category Name Must Not Exceed
+                {{maxchardes}} characters.
+              </span>
+              <div class="invalidform" *ngIf="getCategoryDescF?.invalid && SubmCategory">
+                <span *ngIf="getCategoryDescF?.errors?.['required']">
+                  Sub Category Description Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="form-group mt-2">
+              <label class="form-label d-block w-100">IsActive</label>
+              <input formControlName="UseFlag" type="checkbox" class="checkbox">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Add'" (click)="onAddCategorySubmit()">{{AddEditFlag}}</button>
+            <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Update'" (click)="UpdateSubCategory()">{{AddEditFlag}}</button>
+            <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+              data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+    <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+  </div>

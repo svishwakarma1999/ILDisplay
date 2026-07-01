@@ -1,0 +1,348 @@
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+<div class="jumbotron">
+  <div class="row m-0">
+    <div class="col-md-12 no-padding page-title py-2 d-flex align-items-center justify-content-between"><div class="pageheading">Display Request</div>
+      <div class="d-flex align-items-center">
+        <label>Select Branch</label>
+        <div style="width: 250px;" class="me-1 ms-2">
+          <ng-select [items]="BranchDropdown"
+          (change)="OnchangeBranch($event)"
+          [searchFn]="customSearchFn"
+          bindLabel="BRANCHCODE"
+          bindValue="ID"
+          placeholder="All"
+          [(ngModel)]="SearchBranch" (clear)="onClear()">
+          </ng-select>
+        </div>
+    </div>
+  </div>
+
+  <div class="row m-0 home-card px-3" style="cursor: pointer;">
+    <div class="col-md-3 ps-0">
+      <div class="card"
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && totalRecord()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+          <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
+          <path d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8m0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+        </svg></span>
+
+        <div >
+        <p class="card-subheading">Total Request</p>
+        <p   class="card-heading">{{total}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3" style="cursor: pointer;">
+      <div class="card"
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && PendingRecord()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+          <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+          <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+          <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+        </svg></span>
+        <div >
+        <p class="card-subheading">Pending</p>
+        <p   class="card-heading">{{pending===null?0:pending}}</p>
+      </div>
+    </div>
+    </div>
+    <div class="col-md-3" style="cursor: pointer;">
+      <div class="card"
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && Approvedtotal()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons3"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-check-all" viewBox="0 0 16 16">
+          <path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/>
+        </svg></span>
+      <div >
+        <p class="card-subheading">Approved</p>
+        <p   class="card-heading">{{approved===null?0:approved}}</p>
+      </div>
+    </div>
+    </div>
+    <div  class="col-md-3 pe-0" style="cursor: pointer;">
+      <div class="card" 
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && Rejecttotal()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons4"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+          <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+        </svg></span>
+      <div >
+        <p class="card-subheading">Rejected</p>
+        <p   class="card-heading">{{rejected===null?0:rejected}}</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="col-md-12 no-padding page-title py-2 d-flex align-items-center justify-content-between"><div class="pageheading">Planogram Request</div></div>
+  <div class="row m-0 home-card px-3">
+    <div class="col-md-3 ps-0" style="cursor: pointer;">
+      <div class="card"
+      
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && planototalRecord()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+          <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
+          <path d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8m0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+        </svg></span>
+
+        <div >
+        <p class="card-subheading">Total Request</p>
+        <p   class="card-heading">{{total1}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3" style="cursor: pointer;">
+      <div class="card"
+      
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && planoPendingRecord()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+          <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+          <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+          <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+        </svg></span>
+        <div >
+        <p class="card-subheading">Pending</p>
+        <p   class="card-heading">{{pending1===null?0:pending1}}</p>
+      </div>
+    </div>
+    </div>
+    <div class="col-md-3" style="cursor: pointer;">
+      <div class="card"
+      
+      [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && planoApprovedtotal()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons3"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-check-all" viewBox="0 0 16 16">
+          <path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/>
+        </svg></span>
+      <div >
+        <p class="card-subheading">Approved</p>
+        <p   class="card-heading">{{approved1===null?0:approved1}}</p>
+      </div>
+    </div>
+    </div>
+    <div  class="col-md-3 pe-0" style="cursor: pointer;">
+      <div class="card"   [class.disabled-card]="this.http.getUserType() === 'Corp-Admin'" 
+      (click)="this.http.getUserType() !== 'Corp-Admin' && planoRejecttotal()"
+      [style.pointer-events]="this.http.getUserType() === 'Corp-Admin' ? 'none' : 'auto'"
+      >
+        <span class="home-icons home-icons4"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+          <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+        </svg></span>
+      <div >
+        <p class="card-subheading">Rejected</p>
+        <p   class="card-heading">{{rejected1===null?0:rejected1}}</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+  <!-- <div class="col-md-12 no-padding page-title py-2 d-flex align-items-center justify-content-between"><div class="pageheading">EOL Request</div></div> -->
+  <!-- <div class="row m-0 home-card px-3">
+    <div class="col-md-3 ps-0">
+      <div class="card" style="cursor: pointer;"
+      (click)="EoltotalRecord()">
+        <span class="home-icons home-icons1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+          <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
+          <path d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8m0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+        </svg></span>
+
+        <div>
+        <p class="card-subheading">Total Request</p>
+        <p class="card-heading">{{total2}}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card" style="cursor: pointer;"
+      (click)="EOlPendingRecord()">
+        <span class="home-icons home-icons2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+          <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+          <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+          <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+        </svg></span>
+        <div>
+        <p class="card-subheading">Pending</p>
+        <p class="card-heading">{{pending2===null?0:pending2}}</p>
+      </div>
+    </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card" style="cursor: pointer;"
+      (click)="EOlApprovedtotal()">
+        <span class="home-icons home-icons3"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-check-all" viewBox="0 0 16 16">
+          <path d="M8.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L2.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093L8.95 4.992zm-.92 5.14.92.92a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 1 0-1.091-1.028L9.477 9.417l-.485-.486z"/>
+        </svg></span>
+      <div>
+        <p class="card-subheading">Approved</p>
+        <p class="card-heading">{{approved2===null?0:approved2}}</p>
+      </div>
+    </div>
+    </div>
+    <div  class="col-md-3 pe-0">
+      <div class="card" style="cursor: pointer;"
+      (click)="EolRejecttotal()">
+        <span class="home-icons home-icons4"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+          <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+        </svg></span>
+      <div>
+        <p class="card-subheading">Rejected</p>
+        <p class="card-heading">{{rejected2===null?0:rejected2}}</p>
+      </div>
+    </div>
+    </div>
+  </div> -->
+
+<div class="p-3" *ngIf="this.http.getUserType()==='Corp-Admin'">
+  <div class="search-filters m-0 row">
+    <div class="col-md-6 ps-0">
+      <div class="card2">
+        <div class="card-title">
+          <div class="pageheading pb-0">Area Manager-Wise Display Request</div>
+        </div>
+        <div class="col-md-12 p-0  grid-details mt-0">
+          <div class="example-header">
+            <mat-form-field>
+              <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+            </mat-form-field>
+          </div>
+          <div class="example-container mat-elevation-z8 diplay-table">
+            <mat-table [dataSource]="dataSource" matSort>
+              <!-- Branch Column -->
+              <ng-container matColumnDef="NAME">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> AM Name </mat-header-cell>
+                <!-- <mat-cell *matCellDef="let row"> {{row.NAME}} </mat-cell> -->
+                <mat-cell *matCellDef="let row" matTooltip="{{row.NAME}}"> {{row.NAME?.length > 10 ? (row.NAME | slice:0:10) + '...' : row.NAME }} </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="EMAILID">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>User Name</mat-header-cell>
+                <!-- <mat-cell *matCellDef="let row" matTooltip="{{row.EMAILID}}"> {{row.EMAILID}} </mat-cell> -->
+                <mat-cell *matCellDef="let row" matTooltip="{{row.EMAILID}}"> {{row.EMAILID?.length > 10 ? (row.EMAILID | slice:0:12) + '...' : row.EMAILID }} </mat-cell>
+              </ng-container>
+
+              <!-- Branch Type Column -->
+              <ng-container matColumnDef="TOTAL">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>#Request</mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.TOTAL}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="PENDING">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Pending </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.PENDING}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="APPROVED">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Approved </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.APPROVED}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="REJECTED">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Rejected </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.REJECTED}} </mat-cell>
+              </ng-container>
+
+              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+              <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+            </mat-table>
+
+            <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+            showFirstLastButtons></mat-paginator>
+
+          <mat-paginator *ngIf="dataSource?.data.length > 20" style-paginator length="dataSource?.data?.length" pageSize="10"
+            [showTotalPages]="3" [pageSizeOptions]="[10]" showFirstLastButtons>
+          </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 p-0">
+      <div class="card2">
+        <div class="card-title">
+          <div class="pageheading pb-0">GTM-Wise Approved Planogram List</div>
+        </div>
+        <div class="col-md-12 p-0  grid-details mt-0">
+          <div class="example-header">
+            <mat-form-field>
+              <input matInput #searchText2 (input)="applyFilter1(searchText2.value)" placeholder="Filter">
+            </mat-form-field>
+          </div>
+          <div class="example-container mat-elevation-z8">
+            <mat-table [dataSource]="dataSource1" matSort>
+
+              <!-- Branch Column -->
+              <ng-container matColumnDef="GMT_CODE">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>GTM Code</mat-header-cell>
+                <mat-cell *matCellDef="let row" matTooltip="{{row.GMT_CODE}}"> 
+                  
+                  <!-- {{row.GMT_CODE}} -->
+                  {{row.GMT_CODE?.length > 10 ? (row.GMT_CODE | slice:0:10) + '...' : row.GMT_CODE }} 
+                </mat-cell>
+              </ng-container>
+
+              <!-- Branch Type Column -->
+              <ng-container matColumnDef="PRODUCT_NAME">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Product</mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.PRODUCT_NAME}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="SIZE_NAME">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Size/Capacity </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.SIZE_NAME}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="ISSUEDQUANTITY">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Issued Qty </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.ISSUEDQUANTITY}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="EXCEEDINGQTY">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Actaul Qty </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.EXCEEDINGQTY}} </mat-cell>
+              </ng-container>
+
+              <mat-header-row *matHeaderRowDef="displayedColumns1"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedColumns1;"></mat-row>
+              <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+            </mat-table>
+
+            <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource1?.data?.length <= 20" conf
+            showFirstLastButtons></mat-paginator>
+
+          <mat-paginator *ngIf="dataSource1?.data.length > 20" style-paginator length="dataSource1?.data?.length" pageSize="10"
+            [showTotalPages]="3" [pageSizeOptions]="[10]" showFirstLastButtons>
+          </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

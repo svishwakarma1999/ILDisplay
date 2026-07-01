@@ -1,0 +1,189 @@
+<div *ngIf="!loading" class="jumbotron">
+  <div class="d-flex align-items-center justify-content-between p-2">
+    <div class="pageheading">Branch</div>
+    <div>
+      <button class="btn btn-primary export-btn" (click)="ExcelExport()">Export Excel</button>
+      <button (click)="AddBranchClick()" class="btn btn-primary mx-2">Add Branch</button>
+    </div>
+  </div>
+
+  <div class="search-filters mx-3 py-3">
+    <form [formGroup]="FilterForm" (ngSubmit)="onGridSearch()">
+      <div class="row m-0">
+
+        <div class="col-md-4">
+          <label class="form-label">Branch</label>
+          <ng-select [items]="BranchDropdown" [searchFn]="search" bindLabel="BRANCHCODE" bindValue="ID"
+            placeholder="Select Branch" formControlName="Branch" [clearable]="true" (clear)="this.FilterForm.get('Branch')?.setValue(0)">
+          </ng-select>
+
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Status</label>
+
+          <ng-select [items]="Status" [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+            placeholder="Select Status" formControlName="Flag" [clearable]="true" (clear)="this.FilterForm.get('Flag')?.setValue(0)">
+          </ng-select>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary search-button">Search</button>
+          <button type="submit" class="btn btn-primary search-button cancel-btn ms-2" (click)="Clear()">Clear</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+  <div class="search-filters mx-3">
+    <div class="col-md-12 p-0  grid-details">
+      <div class="example-header">
+        <mat-form-field>
+          <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+        </mat-form-field>
+      </div>
+      <div class="example-container mat-elevation-z8">
+        <mat-table [dataSource]="dataSource" matSort>
+          <!-- Branch Column -->
+          <ng-container matColumnDef="ZONENAME">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Zone </mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.ZONENAME}} </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="REGIONNAME">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Region</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.REGIONNAME}} </mat-cell>
+          </ng-container>
+    
+          <ng-container matColumnDef="BRANCH">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Branch </mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.BRANCH}} </mat-cell>
+          </ng-container>
+
+          <!-- Branch Type Column -->
+          <ng-container matColumnDef="BRANCHCODE">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Branch Code</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="STATUS">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+            <mat-cell *matCellDef="let row" ><span [ngClass]="row.STATUS === 'Y' ? 'active-status' : 'inactive-status'">{{row.STATUS==="Y"? "Active":"In-Active"}}</span> </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="BRANCHID">
+            <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="d-flex">
+                <span (click)="editbutton(row)"><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+              </div>
+            </mat-cell>
+            <td mat-footer-cell *matFooterCellDef></td>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+        </mat-table>
+
+        <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+        showFirstLastButtons></mat-paginator>
+
+        <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+          [showTotalPages]="3" showFirstLastButtons>
+        </mat-paginator>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"  data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">{{AddEditFlag=='Add'?"Add":"Update"}} Branch</h5>
+        <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form [formGroup]="addBranchForm" >
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Zone <sup>*</sup></label>
+              <ng-select [items]="ZoneList" (change)="GetRegion($event)" [searchFn]="customFn" bindLabel="ZONENAME" bindValue="ZONEID"
+                placeholder="Select Zone" formControlName="ZoneName" [clearable]="true" (clear)="OnClear()">
+              </ng-select>
+              <div class="invalidform" *ngIf="ZoneNameF?.invalid &&submitted ">
+                <span *ngIf="ZoneNameF?.errors?.['required']">
+                  Zone Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Region<sup>*</sup></label>
+              <ng-select [items]="RegionList" [searchFn]="custom" bindLabel="REGION" bindValue="REGIONID"
+                placeholder="Select Region" formControlName="Region" [clearable]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="RegionF?.invalid &&submitted ">
+                <span *ngIf="RegionF?.errors?.['required']">
+                  Region Name Is Required.
+                </span>
+              </div>
+            </div>
+         
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Branch Code<sup>*</sup></label>
+              <input formControlName="BranchCode" type="text" class="form-control" placeholder="Enter Branch Code"
+                [ngStyle]="{
+                'border-color':this.BranchCodeF?.invalid && this.BranchCodeF?.touched ? '#ed2626' : '#E0E2E7'  }" />
+              <div class="invalidform" *ngIf="BranchCodeF?.invalid &&submitted ">
+                <span *ngIf="BranchCodeF?.errors?.['required']">
+                  Branch Code Is Required.
+                </span>
+              </div>
+
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Branch Name<sup>*</sup></label>
+              <input formControlName="BranchName" type="text" class="form-control" placeholder="Enter Branch Name"
+                [ngStyle]="{
+                'border-color':
+                  this.BranchNameF?.invalid &&
+                  this.BranchNameF?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" />
+              <div class="invalidform" *ngIf="BranchNameF?.invalid &&submitted ">
+                <span *ngIf="BranchNameF?.errors?.['required']">
+                  Branch Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label d-block w-100">IsActive</label>
+              <input formControlName="Status" type="checkbox" class="checkbox">
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Add'" (click)="onAddForm()">{{AddEditFlag}}</button>
+          <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Update'" (click)="UpdateBranch()">{{AddEditFlag}}</button>
+          <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+            data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>

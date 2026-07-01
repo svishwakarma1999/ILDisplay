@@ -1,0 +1,208 @@
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.dll.config
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.pdb
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.exe
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.exe.config
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.rsp
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csi.exe
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csi.rsp
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.AppContext.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Collections.Immutable.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.IO.FileSystem.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Reflection.Metadata.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.exe
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.exe.config
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.rsp
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\VBCSCompiler.exe
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\VBCSCompiler.exe.config
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Antlr3.Runtime.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\AspNet.ScriptManager.bootstrap.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\AspNet.ScriptManager.jQuery.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.SqlServer.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.FriendlyUrls.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Core.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Web.Optimization.WebForms.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Abstractions.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Logging.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Tokens.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Cors.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Cookies.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.OAuth.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.ScriptManager.MSAjax.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.ScriptManager.WebForms.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Web.Infrastructure.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Newtonsoft.Json.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Owin.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Net.Http.Formatting.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Cors.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Helpers.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.Cors.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.WebHost.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Mvc.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Optimization.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Razor.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Deployment.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Razor.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\WebGrease.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.SqlServer.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Core.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Abstractions.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.JsonWebTokens.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Logging.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Tokens.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Cors.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Cookies.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Jwt.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.OAuth.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Net.Http.Formatting.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.Cors.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Optimization.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Newtonsoft.Json.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Antlr3.Runtime.pdb
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.FriendlyUrls.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Razor.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Deployment.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Razor.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Helpers.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Mvc.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.WebHost.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.csproj.AssemblyReference.cache
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.csproj.CoreCompileInputs.cache
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.csproj.CopyComplete
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.dll
+D:\Debugbook\LG\Handover Project\Display Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.pdb
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.dll.config
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\DisplayTrackingSystem.pdb
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.exe
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.exe.config
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csc.rsp
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csi.exe
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\csi.rsp
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.AppContext.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Collections.Immutable.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.IO.FileSystem.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\System.Reflection.Metadata.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.exe
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.exe.config
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\vbc.rsp
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\VBCSCompiler.exe
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\roslyn\VBCSCompiler.exe.config
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Antlr3.Runtime.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\AspNet.ScriptManager.bootstrap.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\AspNet.ScriptManager.jQuery.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.SqlServer.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.FriendlyUrls.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Core.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Web.Optimization.WebForms.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Abstractions.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Logging.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Tokens.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Cors.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Cookies.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.OAuth.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.ScriptManager.MSAjax.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.ScriptManager.WebForms.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Web.Infrastructure.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Newtonsoft.Json.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Owin.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Net.Http.Formatting.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Cors.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Helpers.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.Cors.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.WebHost.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Mvc.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Optimization.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Razor.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Deployment.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Razor.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\WebGrease.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\EntityFramework.SqlServer.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Core.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Abstractions.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.JsonWebTokens.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Logging.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.IdentityModel.Tokens.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Cors.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Cookies.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.Jwt.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.Owin.Security.OAuth.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Net.Http.Formatting.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.Cors.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Optimization.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Newtonsoft.Json.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Antlr3.Runtime.pdb
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.AspNet.FriendlyUrls.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Razor.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Deployment.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Webpages.Razor.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Helpers.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Mvc.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\System.Web.Http.WebHost.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.csproj.AssemblyReference.cache
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.csproj.CoreCompileInputs.cache
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayT.DA874EC5.Up2Date
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.dll
+D:\Satyam\ILDisplay\LGEIL-Display-Tracking\LGEIL-Display-Tracking\1. Application Code\Api\obj\Debug\DisplayTrackingSystem.pdb

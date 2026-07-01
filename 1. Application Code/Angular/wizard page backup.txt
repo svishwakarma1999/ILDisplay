@@ -1,0 +1,306 @@
+<div class="row">
+    <div class="col-md-12 col-md-offset-3">
+        <form [formGroup]="personalDetails" id="msform">
+            <!-- progressbar -->
+            <ul id="progressbar">
+                <li [ngClass]="step>=1 ? 'active ' : 'inactive'">Trade Partner Details</li>
+                <li [ngClass]="step>=2 ? 'active' : 'inactive'">Firm Details</li>
+                <li [ngClass]="step==3 ? 'active' : 'inactive'">Account Setup</li>
+                <!-- <li [ngClass]="step==4 ? 'active' : 'inactive'">Business Setup</li> -->
+            </ul>
+            <!-- fieldsets -->
+
+            <fieldset *ngIf="step == 1">
+
+                <h2 class="fs-title">Trade Partner Details</h2>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Firm Name</mat-label>
+                            <input matInput type="text">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Header</mat-label>
+                            <input matInput type="text" >
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="col-md-1"><label for="name">Firm Name</label></div>
+                <input type="text" formControlName="name" placeholder="Firm Name">
+
+                <!-- <div *ngIf="TradePartner_step && personalDetails.controls.name.errors">
+                    <div *ngIf="personal.name.errors?.['required']">Name is required</div>
+                </div> -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="col-md-1"><label for="name">Header</label></div>
+                        <input type="text" formControlName="email" name="email" placeholder="Header">
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                  <div *ngIf="personal.email.errors?.required">Email is required</div>
+               </div> -->
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="col-md-1"><label for="name">Branch</label></div>
+                        <input type="text" formControlName="email" name="email" placeholder="Branch" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                  <div *ngIf="personal.email.errors?.required">Email is required</div>
+               </div> -->
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <div class="col-sm-2"><label for="name">Sales Channel</label></div>
+                        <input type="text" formControlName="phone" name="phone" placeholder="Sales Channel" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.phone.errors">
+                  <div *ngIf="personal.phone.errors?.required">Phone is required</div>
+              </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" formControlName="phone" name="phone"
+                            placeholder="Number Of Stores(If Retail Biz)" min="0">
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.phone.errors">
+                  <div *ngIf="personal.phone.errors?.required">Phone is required</div>
+              </div> -->
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="phone" name="phone" placeholder="Pan Number" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.phone.errors">
+                  <div *ngIf="personal.phone.errors?.required">Phone is required</div>
+              </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="phone" name="phone" placeholder="GST Number" min="0">
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.phone.errors">
+                  <div *ngIf="personal.phone.errors?.required">Phone is required</div>
+              </div> -->
+                    </div>
+                </div>
+                <input (click)="next()" type="button" name="next" class="next action-button" value="Next" />
+            </fieldset>
+        </form>
+
+        <!-- firms details -->
+
+        <form [formGroup]="addressDetails" id="msform">
+            <fieldset *ngIf="step == 2">
+                <h2 class="fs-title">Firm Details</h2>
+
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email" placeholder="Type Of Firm" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email" placeholder="Year Of Commencement" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email" placeholder="Associated With LG" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email"
+                            placeholder="Prop/Partner/Director Name" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email" placeholder="Email Id" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="city" name="email" placeholder="Contact Number" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+                <input (click)="previous()" type="button" name="previous" class="previous action-button-previous"
+                    value="Previous" />
+                <input (click)="next()" type="button" name="next" class="next action-button" value="Next" />
+            </fieldset>
+        </form>
+
+
+        <form [formGroup]="educationalDetails" id="msform">
+            <fieldset *ngIf="step == 3">
+                <h2 class="fs-title">Address Details </h2>
+
+
+                <!-- <div *ngIf="address_step && addressDetails.controls.city.errors">
+                    <div *ngIf="address.city.errors?.required">City is required</div>
+                </div> -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <input formControlName="university" placeholder="Address 1">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input formControlName="university" placeholder="Address 2">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input formControlName="university" placeholder="Address 3">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input formControlName="university" placeholder="Address 4">
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <input type="text" formControlName="university" placeholder="State" />
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="university" placeholder="District" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="university" placeholder="City" />
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="university" placeholder="PinCode" />
+                    </div>
+                </div>
+
+                <!-- <div *ngIf="address_step && addressDetails.controls.address.errors">
+                    <div *ngIf="address.address.errors?.required">Address is required</div>
+                </div> -->
+                <!-- <input type="text" formControlName="pincode" placeholder="Pincode" /> -->
+                <!-- <div *ngIf="address_step && addressDetails.controls.pincode.errors">
+                    <div *ngIf="address.pincode.errors?.required">Pincode is required</div>
+                </div> 
+
+
+
+                <input type="text" formControlName="highest_qualification" placeholder="Highest Qualification" />
+                 <div *ngIf="education_step && educationalDetails.controls.highest_qualification.errors">
+                    <div *ngIf="education.highest_qualification.errors?.required">Highest qualification is required</div>
+                </div> -->
+                <!-- <input type="text" formControlName="university" placeholder="University" /> -->
+                <!-- <div *ngIf="education_step && educationalDetails.controls.university.errors">
+                    <div *ngIf="education.university.errors?.required">University is required</div>
+                </div> -->
+                <!-- <input type="text" formControlName="total_marks" placeholder="Total Marks" /> -->
+                <!-- <div *ngIf="education_step && educationalDetails.controls.total_marks.errors">
+                    <div *ngIf="education.total_marks.errors?.required">Total marks is required</div>
+                </div> -->
+                <input (click)="previous()" type="button" name="previous" class="previous action-button-previous"
+                    value="Previous" />
+                <!-- <input (click)="submit()" type="submit" name="submit" class="submit action-button" value="Submit" /> -->
+                <input (click)="next()" type="button" name="next" class="next action-button" value="Next" />
+
+            </fieldset>
+        </form>
+
+
+        <form [formGroup]="businessDetails" id="msform">
+            <fieldset *ngIf="step == 4">
+                <h2 class="fs-title">Firm Details</h2>
+
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email" placeholder="Type Of Firm" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email" placeholder="Year Of Commencement" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email" placeholder="Associated With LG" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email"
+                            placeholder="Prop/Partner/Director Name" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email" placeholder="Email Id" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" formControlName="bd1" name="email" placeholder="Contact Number" />
+                        <!-- <div *ngIf="personal_step && personalDetails.controls.email.errors">
+                      <div *ngIf="personal.email.errors?.required">Email is required</div>
+                   </div> -->
+                    </div>
+                </div>
+
+
+
+
+                <!-- <input type="text" formControlName="city" placeholder="City" /> -->
+                <!-- <div *ngIf="address_step && addressDetails.controls.city.errors">
+                    <div *ngIf="address.city.errors?.required">City is required</div>
+                </div> -->
+                <!-- <textarea  formControlName="address" placeholder="address"></textarea> -->
+                <!-- <div *ngIf="address_step && addressDetails.controls.address.errors">
+                    <div *ngIf="address.address.errors?.required">Address is required</div>
+                </div> -->
+                <!-- <input type="text" formControlName="pincode" placeholder="Pincode" /> -->
+                <!-- <div *ngIf="address_step && addressDetails.controls.pincode.errors">
+                    <div *ngIf="address.pincode.errors?.required">Pincode is required</div>
+                </div> -->
+                <input (click)="previous()" type="button" name="previous" class="previous action-button-previous"
+                    value="Previous" />
+                <input (click)="next()" type="button" name="next" class="next action-button" value="Next" />
+            </fieldset>
+        </form>
+
+    </div>
+</div>

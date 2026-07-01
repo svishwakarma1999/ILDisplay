@@ -1,0 +1,197 @@
+.overviewgrid {  border: 1px solid #ddd;  padding: 15px 10px 0px;  border-radius: 10px;  margin: 15px 0 10px; position: relative;}
+.overtext{ position: absolute; left: 20px; top: -10px; font-size: 16px; font-weight: 600; background-color: #fff; padding: 0 15px;}
+.gridtopbtn .btn{ margin-left: 5px;}
+
+.text-field{ margin-bottom: 15px;}
+.flaginput{height: 15px;  width: 15px;}
+.homepage{ margin: 0;}
+.top-border{ border-top: 1px solid #ddd;}
+
+
+.overviewgrid {    padding: 15px 10px 5px;    margin: 25px 0 10px; position: relative;}
+.overtext{ position: absolute; left: 20px; top: -10px; font-size: 16px; font-weight: 600; background-color: #fff; padding: 0 15px;}
+.gridtopbtn .btn{ margin-left: 5px;}
+.modal-title{margin: 0;  font-size: 20px;  font-weight: 500;}
+.action-button {
+  width: 100px;
+  background: #d80546;
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 5px;
+}
+table {
+  width: 100%;
+}
+
+#exampleModal .tpformbottom .tdhead{ width:25% !important;}
+.action-button:hover,
+.action-button:focus {
+  box-shadow: 0 0 0 2px white, 0 0 0 3px #ee0979;
+}
+
+.action-button-previous {
+  width: 100px;
+  background: #747474;
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 5px;
+}
+
+.action-button-previous:hover,
+.action-button-previous:focus {
+  box-shadow: 0 0 0 2px white, 0 0 0 3px #C5C5F1;
+}
+#exampleModal2 .tpform td.tdhead, #exampleModal .tpform td.tdhead{ width: auto;}
+.dropFile {
+  width: 450px;
+  height: 200px;
+  padding: 2rem;
+  text-align: center;
+  border: dashed 1px #979797;
+  position: relative;
+  margin: 0 auto;
+  input {
+  opacity: 0;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  }
+  label {
+  color: white;
+  width: 183px;
+  height: 44px;
+  border-radius: 21.5px;
+  background-color:green;
+  padding: 8px 16px;
+  }
+  h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #38424c;
+  }
+  }
+  .invalidform{
+    color:red;
+}
+
+
+.overviewgrid {    padding: 15px 10px 5px;    margin: 25px 0 10px; position: relative;}
+.overtext{ position: absolute; left: 20px; top: -10px; font-size: 16px; font-weight: 600; background-color: #fff; padding: 0 15px;}
+.gridtopbtn .btn{ margin-left: 5px;}
+.modal-title{margin: 0;  font-size: 20px;  font-weight: 500;}
+.action-button {
+  width: 100px;
+  background: #d80546;
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 5px;
+}
+table {
+  width: 100%;
+}
+
+#exampleModal .tpformbottom .tdhead{ width:25% !important;}
+.action-button:hover,
+.action-button:focus {
+  box-shadow: 0 0 0 2px white, 0 0 0 3px #ee0979;
+}
+
+.action-button-previous {
+  width: 100px;
+  background: #747474;
+  font-weight: bold;
+  color: white;
+  border: 0 none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 5px;
+  margin: 10px 5px;
+}
+
+.action-button-previous:hover,
+.action-button-previous:focus {
+  box-shadow: 0 0 0 2px white, 0 0 0 3px #C5C5F1;
+}
+#exampleModal2 .tpform td.tdhead, #exampleModal .tpform td.tdhead{ width: auto;}
+.dropFile {
+  width: 450px;
+  height: 200px;
+  padding: 2rem;
+  text-align: center;
+  border: dashed 1px #979797;
+  position: relative;
+  margin: 0 auto;
+  input {
+  opacity: 0;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  }
+  label {
+  color: white;
+  width: 183px;
+  height: 44px;
+  border-radius: 21.5px;
+  background-color:green;
+  padding: 8px 16px;
+  }
+  h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #38424c;
+  }
+  }
+  .invalidform{
+    color:red;
+}
+
+
+  /* Remove black color and add bottom border */
+  .nav-tabs .nav-link {
+    color: #333843;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+
+  }
+
+  /* Add bottom border for active tab */
+  .nav-tabs .nav-link.active {
+    border-bottom-color: #C9255A;
+    color: #C9255A;
+    background-color: transparent;
+    border-width: 0 0 2px 0;
+  }
+
+  /* Optional: Hover effect for the tabs */
+  .nav-tabs .nav-link:hover {
+    border-bottom-color: #C9255A;
+  }
+
+
+  .diplay-table, .diplay-table2{ overflow-x: auto;}
+  .diplay-table .mat-table{min-width: 1500px;}
+  .diplay-table2 .mat-table{min-width: 1700px;}
+
+  .diplay-table2 .mat-table .mat-header-cell:nth-child(2), .diplay-table2 .mat-table .mat-cell:nth-child(2){ min-width: 210px;}
+  .diplay-table .mat-table .mat-header-cell:nth-child(4), .diplay-table .mat-table .mat-cell:nth-child(4){ min-width: 210px;}
+  .diplay-table .mat-table .mat-header-cell:nth-child(5), .diplay-table .mat-table .mat-cell:nth-child(5){ min-width: 170px;}
+
+  .diplay-table2 .mat-table .mat-header-cell:nth-child(3), .diplay-table2 .mat-table .mat-cell:nth-child(3){ min-width: 170px;}

@@ -1,0 +1,31 @@
+<div class="upload-page">
+  <div class="container">
+    <div class="container-fluid p-2">
+      <div class="d-flex align-items-center justify-content-between pb-3">
+        <div class="pageheading">Stock Upload</div>
+        <div>
+          <button class="AddbulkPolicy mx-1 btn btn-primary"> Download Template </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="dropFile">
+          <span class="upload-file-icon"><img src="../assets/images/down.png"></span>
+          <input type="file" #filDropRef id="filDropRef" [(ngModel)]="SelectedFile"
+            [ngModelOptions]="{ standalone: true }" multiple (change)="fileBrowserHandler($event)" />
+          <p class="mx-0 my-1">Drag and drop file here,or</p>
+          <p class="choose-text">
+            {{ getFileName === null ? "Choose File" : getFileName }}
+          </p>
+        </div>
+        <div class="text-center pt-2">
+          <button class="btn btn-primary mw-100 my-1" type="submit" (click)="OnUploadingSubmitFile()">
+            Upload
+          </button>
+          <span class="support-file">Suppoted Files: XLS, XLSX</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<span class="latest-download">Download Last Uploaded File</span>

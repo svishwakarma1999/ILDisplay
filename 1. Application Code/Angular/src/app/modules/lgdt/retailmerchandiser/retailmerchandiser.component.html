@@ -1,0 +1,208 @@
+
+<div class="container ">
+  <div class="container-fluid p-0">
+    <div class="d-flex align-items-center justify-content-between pt-2">
+      <div class="pageheading">Retail Merchandiser </div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" (click)="export()">Excel Export </button>
+      </div>
+    </div>
+
+    <div class="search-filters">
+      <div class="row m-0">
+        <form [formGroup]="searchDisplaymanagementReportForm" (ngSubmit)="OnSearchGridData()">
+          <div class="row homepage">
+            <div class="col-md-3 search-col">
+              <label class="form-label">Branch</label>
+              <ng-select [items]="BranchDropdown" [searchFn]="custun" bindLabel="BRANCHCODE"
+              (change)="GetBillBasedOnBranch($event)"
+                bindValue="BRANCHCODE" placeholder="All" formControlName="SearchBranch"
+                [clearable]="true" (clear)="OnClearBranch()">
+              </ng-select>
+
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">Bill to Code </label>
+              <ng-select (change)="GetGTMCode($event)" [items]="BilltoCodeDropdownsearch" [searchFn]="customSearchFn" bindLabel="VALUE"
+                bindValue="BILL_TO_CODE" placeholder="Select Bill to Code " formControlName="SearchBilltocode"
+                [clearable]="true" (clear)="this.searchDisplaymanagementReportForm.get('SearchBilltocode')?.setValue(null)">
+              </ng-select>
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">GTM Code<sup>*</sup></label>
+              <ng-select  [items]="GTMDropdownCode" [searchFn]="custunfn" bindLabel="GMT_CODE" bindValue="GMT_CODE"
+                placeholder="Select GTM Code" formControlName="AddGMTCode" [clearable]="true" (clear)="this.searchDisplaymanagementReportForm.get('AddGMTCode')?.setValue(null)">
+              </ng-select>
+            </div>
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">Product</label>
+              <ng-select [items]="ProductDropdownForm"
+              [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="VALUE"
+              (change)="GetModel($event)"
+                placeholder="Select Product" formControlName="Searchproduct" [clearable]="true"
+                (clear)="OnProduct()">
+              </ng-select>
+            </div>
+
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">Size</label>
+              <ng-select (change)="OnSizeChange($event)" [items]="searchModelDropdown"
+              [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="VALUE"
+                placeholder="Select size" formControlName="SearchSize" [clearable]="true"
+                (clear)="ClearOnModel()">
+              </ng-select>
+            </div>
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">Model</label>
+              <ng-select [items]="modelListByProdIdSize"
+              [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="VALUE"
+                placeholder="Select model" formControlName="SearchModel" [clearable]="true"
+                (clear)="this.searchDisplaymanagementReportForm.get('SearchModel')?.setValue('')">
+              </ng-select>
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">From Date</label>
+              <input type="date" formControlName="fromdate" class="form-control">
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">To Date</label>
+              <input type="date" formControlName="todate" class="form-control">
+            </div>
+
+
+            <div class="col-md-3 search-col">
+              <button type="submit" class="btn btn-primary search-button mt-0">Search</button>
+              <span (click)="Clear()"
+                class="btn btn-primary search-button cancel-btn ms-2 mt-0">Clear</span>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+    <div class="search-filters">
+      <div class="col-md-12 p-0  grid-details">
+            <div class="example-header">
+              <mat-form-field>
+                <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+              </mat-form-field>
+            </div>
+            <div class="example-container mat-elevation-z8 diplay-table">
+              <mat-table [dataSource]="dataSource" matSort>
+                <!-- Branch Column -->
+                <ng-container matColumnDef="RO">
+                  <mat-header-cell  *matHeaderCellDef mat-sort-header>RO</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.RO}} </mat-cell>
+                </ng-container>
+
+                <!-- Branch Type Column -->
+                <ng-container matColumnDef="BO">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>BO</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.BO}} </mat-cell>
+                </ng-container>
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="AMNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>AM Name</mat-header-cell>
+                  <mat-cell *matCellDef="let row" matTooltip="{{row.AMNAME}}">
+                    {{ row.AMNAME?.length > 15 ? (row.AMNAME | slice:0:15) + '...' : row.AMNAME }}
+                  </mat-cell>
+                </ng-container>
+
+
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="OUTLETNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Outlet Name </mat-header-cell>
+                  <mat-cell *matCellDef="let row" matTooltip="{{row.OUTLETNAME}}">  {{ row.OUTLETNAME?.length > 15 ? (row.OUTLETNAME | slice:0:15) + '...' : row.OUTLETNAME }}</mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="OUTLETCODE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Outlet  Code </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.OUTLETCODE}} </mat-cell>
+                </ng-container>
+
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="BILLINGCODE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Billing Code </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.BILLINGCODE}} </mat-cell>
+                </ng-container>
+
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="CHANNEL">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Channel</mat-header-cell>
+                  <mat-cell *matCellDef="let row" matTooltip="{{row.CHANNEL}}">  {{ row.CHANNEL?.length > 15 ? (row.CHANNEL | slice:0:15) + '...' : row.CHANNEL }} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="LOCATION">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Location </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.LOCATION}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="BARCODE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Bar Code</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.BARCODE}} </mat-cell>
+                </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="MODEL">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Model</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                  </ng-container>
+
+                 <!-- Channel Column -->
+
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="CATEGORY">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Category</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.CATEGORY}} </mat-cell>
+                </ng-container>
+
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="DISPLAYCOUNT">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Display Count</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.DISPLAYCOUNT}} </mat-cell>
+                </ng-container>
+
+                 <!-- Channel Column -->
+                 <ng-container matColumnDef="RECORDCREATIONTIME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Record Creation Time</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.RECORDCREATIONTIME.toString().split('T')[0]}} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="PRODUCT">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Product Name  </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.PRODUCT}} </mat-cell>
+                </ng-container>
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+              </mat-table>
+
+              <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data.length <= 20" conf showFirstLastButtons></mat-paginator>
+              <mat-paginator *ngIf="dataSource?.data.length > 20" style-paginator length="dataSource?.data.length" pageSize="10" [showTotalPages]="3" [pageSizeOptions]="[10]" showFirstLastButtons> </mat-paginator>
+            </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+
+
+
+
+
+
+

@@ -1,0 +1,42 @@
+.card{
+  margin: auto;
+   border: none;
+   width: 400px;
+   padding: 30px 30px;
+   box-shadow: 0 0px 30px #ddd;
+   border-radius: 6px;
+   background: #fff;
+  }
+.loginpage{ background-size: cover;
+  background-position: center;}
+  .card h1,h6{
+   color: #111;
+   }
+   img.loginLogoimg {
+    width: 120px;
+}
+  label{
+   color: #222;
+  }
+
+  .lg-logo{ width: 120px;}
+  .loginpage .form-control{border: 2px solid #dfe0e0 !important;  background-color: #fff;    border-radius: 5px;}
+  // button{ background-color: #a11649; width: 100%; border-color: transparent; padding: 6px !important;}
+  // button:hover{ background-color: #212529;border-color: transparent;}
+  a{ background-color: #a11649; width: 100%; border-color: transparent; padding: 6px !important;}
+  a:hover{ background-color: #212529;border-color: transparent;}
+  .carousel-control-next-icon, .carousel-control-prev-icon{     width: 1rem !important;
+    height: 1rem !important;}
+
+
+    // css
+
+    .forgotpassword{
+      text-align: center;
+    }
+    .spamstyle{
+      font-size: 16px;
+
+      text-decoration: underline;
+      cursor: pointer;
+    }

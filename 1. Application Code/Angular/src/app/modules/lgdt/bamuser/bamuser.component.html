@@ -1,0 +1,216 @@
+<div class="container p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="pageheading">BAM User</div>
+        <div>
+
+          <button class="AddbulkPolicy mx-1 btn btn-primary export-btn">Export Excel</button>
+          <button class="AddbulkPolicy mx-1 btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddDisplayPolicy" (click)="resetAddDisplayModelForm()">Add
+            BAM User</button>
+        </div>
+      </div>
+      <div class="search-filters">
+
+        <form [formGroup]="searchBAMForm" (ngSubmit)="OnSearchGridData()">
+          <div class="row mt-2 homepage">
+            <div class="col-md-4">
+              <label class="form-label">Branch</label>
+                <ng-select [items]="BranchDropdown"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select Branch"
+                formControlName="SearchBranch" [clearable]="true" (clear)="this.searchBAMForm.get('SearchBranch')?.setValue(0)">
+                </ng-select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label"> Status</label>
+              <ng-select [items]="CategoryDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Branch"
+              formControlName="SearchStatus" [clearable]="true" (clear)="this.searchBAMForm.get('SearchStatus')?.setValue(0)">
+              </ng-select>
+            </div>
+
+
+
+
+
+            <div class="col-md-4">
+               <button type="submit" class="btn btn-primary search-button">Search</button>
+               <button type="submit" class="btn btn-primary search-button cancel-btn ms-2">Clear</button>
+           </div>
+          </div>
+
+        </form>
+      </div>
+
+
+      <div class="search-filters">
+        <div class="col-md-12 p-0  grid-details">
+              <div class="example-header">
+                <mat-form-field>
+                  <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+                </mat-form-field>
+              </div>
+              <div class="example-container mat-elevation-z8">
+                <mat-table [dataSource]="dataSource" matSort>
+                  <!-- Branch Column -->
+                  <ng-container matColumnDef="B_CODE">
+                    <mat-header-cell  *matHeaderCellDef mat-sort-header>Branch Code</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.HEADER_CODE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Branch Type Column -->
+                  <ng-container matColumnDef="BAM_NAME">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>BAM Name</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="B_EMAIL">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>BAM Email</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.GTM_CODE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="BAM_MOBILE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>BAM Mobile</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="STATUS">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="ID">
+                    <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                    <mat-cell *matCellDef="let row"><div class="d-flex">
+                      <span><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                      </div></mat-cell>
+                    <td mat-footer-cell *matFooterCellDef></td>
+                  </ng-container>
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                  <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                </mat-table>
+
+                <mat-paginator [pageSizeOptions]="[10]"></mat-paginator>
+              </div>
+            </div>
+          </div>
+
+    </div>
+
+
+
+
+
+
+
+  <!-- Add AM User Modal -->
+  <div class="modal fade" id="AddDisplayPolicy" tabindex="-1" aria-labelledby="AddDisplayPolicy" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="AddDisplayPolicy">Add BAM User</h5>
+          <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal"><span
+              aria-hidden="true">&times;</span></button>
+        </div>
+        <form [formGroup]="AddBAMform" (ngSubmit)="OnAddBAMUser()">
+          <div class="modal-body">
+            <div class="row">
+
+
+
+
+              <div class="col-md-6">
+                <label class="form-label">Branch Name<sup>*</sup></label>
+                <ng-select [items]="BranchDropdownForm"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select Branch"
+                formControlName="AddBranch" [clearable]="true">
+                </ng-select>
+
+                <div class="invalidform" *ngIf="AddBranchF?.invalid && IsAMUserSubmitted">
+                  <span *ngIf="AddBranchF?.errors?.['required']">
+                    Branch Name Is Required.
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">BAM Name<sup>*</sup></label>
+                <input
+                [ngStyle]="{'border-color': this.AddFullNameF?.invalid &&  this.AddFullNameF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddFullName" type="text" class="form-control" placeholder="Enter BAM Name " />
+                <div class="invalidform" *ngIf="AddFullNameF?.invalid &&IsAMUserSubmitted ">
+                  <span *ngIf="AddFullNameF?.errors?.['required']">
+                    Full Name Is Required.
+                  </span>
+                </div>
+              </div>
+
+                <div class="col-md-6 mt-3">
+                    <label class="form-label">Email  <sup>*</sup></label>
+                    <input
+                    [ngStyle]="{'border-color': this.AddEmailF?.invalid &&  this.AddEmailF?.touched?'#ed2626':'#E0E2E7'}"
+                    formControlName="AddEmail" type="text" class="form-control" placeholder="Enter Email Address " />
+                  <div class="invalidform" *ngIf="AddEmailF?.invalid && IsAMUserSubmitted ">
+                    <span *ngIf="AddEmailF?.errors?.['required']">
+                       Email Is Required.
+                    </span>
+                  </div>
+
+
+                  </div>
+
+
+
+
+
+
+
+
+
+              <div class="col-md-6 mt-3">
+                <label class="form-label">Mobile No<sup>*</sup></label>
+                <input
+                [ngStyle]="{'border-color': this.AddMobileNoF?.invalid &&  this.AddMobileNoF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddMobileNo" type="text" class="form-control" placeholder="Enter Mobile Number " />
+                <div class="invalidform" *ngIf="AddMobileNoF?.invalid && IsAMUserSubmitted">
+                  <span *ngIf="AddMobileNoF?.errors?.['required']">
+                    Mobile No Is Required.
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-md-6 mt-3">
+                <label class="form-label d-block w-100">Status</label>
+                <input formControlName="SaveStatus" type="checkbox" />
+              </div>
+
+
+            </div>
+
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary mw-100">Add</button>
+            <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+              data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+    <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+  </div>

@@ -1,0 +1,292 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">Lookup Master</div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" (click)="ExcelExport()">
+          Excel Export
+        </button>
+      </div>
+    </div>
+    <div class="search-filters">
+      <form [formGroup]="SaveLookupForm" (ngSubmit)="OnSaveLookUp()">
+        <div class="row m-0 py-2">
+          <div class="col-md-3">
+            <label class="form-label">Lookup Name<sup>*</sup></label>
+            <input
+              [ngStyle]="{
+                'border-color':
+                  this.SaveLuookupF?.invalid && this.SaveLuookupF?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }"
+              formControlName="SaveLuookup"
+              type="text"
+              class="form-control"
+              placeholder="Enter Lookup Name"
+            />
+            <div
+              class="invalidform"
+              *ngIf="SaveLuookupF?.invalid && SaveLookup"
+            >
+              <span *ngIf="SaveLuookupF?.errors?.['required']">
+                Lookup Name Is Required.
+              </span>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Description<sup>*</sup></label>
+            <input
+              [ngStyle]="{
+                'border-color':
+                  this.SaveDescriptionF?.invalid &&
+                  this.SaveDescriptionF?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }"
+              formControlName="SaveDescription"
+              type="text"
+              class="form-control"
+              placeholder="Enter description"
+            />
+            <div
+              class="invalidform"
+              *ngIf="SaveDescriptionF?.invalid && SaveLookup"
+            >
+              <span *ngIf="SaveDescriptionF?.errors?.['required']">
+                Description Name Is Required.
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-1">
+            <label class="form-label d-block w-100">Status</label>
+            <input
+              style="width: 20px; height: 20px"
+              formControlName="Status"
+              type="checkbox"
+              placeholder="Enter Header Code"
+            />
+          </div>
+
+          <div class="col-md-1">
+            <button type="submit" class="btn btn-primary search-button">
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="search-filters">
+      <form [formGroup]="SearchLookup" (ngSubmit)="OnFindLookUp()">
+        <div class="row m-0 py-2">
+          <div class="col-md-3">
+            <label class="form-label">Lookup Name</label>
+         
+            <ng-select
+              [items]="searchLookupNamedropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="DDL_VALUE"
+              bindValue="DDL_KEY"
+              placeholder="All"
+              formControlName="FindLookup"
+              [clearable]="true"
+            >
+            </ng-select>
+          </div>
+
+          <div class="col-md-1">
+            <button type="submit" class="btn btn-primary search-button">
+              Find
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="search-filters">
+      <form
+        [formGroup]="SaveLookUpSecondForm"
+        (ngSubmit)="SaveSecondLookUpForm()"
+      >
+        <div class="row m-0 py-2">
+          <div class="col-md-3">
+            <label class="form-label">Lookup Name<sup>*</sup></label>
+            <ng-select
+              [items]="LookupNamedropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="DDL_VALUE"
+              bindValue="DDL_KEY"
+              placeholder="Select LookUp Name"
+              formControlName="SaveSecondLookupName"
+              [clearable]="true"
+           
+            >
+            </ng-select>
+
+            <div
+              class="invalidform"
+              *ngIf="SaveSecondLookupNameF?.invalid && isLookNameFormSubmitted"
+            >
+              <span *ngIf="SaveSecondLookupNameF?.errors?.['required']">
+                Lookup Name Is Required.
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Lookup Value<sup>*</sup></label>
+
+            <input
+              [ngStyle]="{
+                'border-color':
+                  this.SaveLookupValueF?.invalid &&
+                  this.SaveLookupValueF?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }"
+              formControlName="SaveLookupValue"
+              type="text"
+              class="form-control"
+              placeholder="Enter Lookup Value "
+            />
+            <div
+              class="invalidform"
+              *ngIf="SaveLookupValueF?.invalid && isLookNameFormSubmitted"
+            >
+              <span *ngIf="SaveLookupValueF?.errors?.['required']">
+                Lookup Value Is Required.
+              </span>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Lookup Description</label>
+            <input
+              [ngStyle]="{
+                'border-color':
+                  this.SaveLookupDescF?.invalid && this.SaveLookupDescF?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }"
+              formControlName="SaveLookupDesc"
+              type="text"
+              class="form-control"
+              placeholder="Enter Lookup Description"
+            />
+          </div>
+
+          <div class="col-md-1">
+            <label class="form-label d-block w-100">Status</label>
+            <input
+              style="width: 20px; height: 20px"
+              formControlName="SaveStatus"
+              type="checkbox"
+              placeholder="Enter Header Code"
+            />
+          </div>
+
+          <div class="col-md-1">
+            <button type="submit" class="btn btn-primary search-button">
+              Save
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer"></div>
+      </form>
+    </div>
+
+    <div class="search-filters">
+      <div class="col-md-12 p-0 grid-details">
+        <div class="example-header">
+          <mat-form-field>
+            <input
+              matInput
+              #searchText
+              (input)="applyFilter(searchText.value)"
+              placeholder="Filter"
+            />
+          </mat-form-field>
+        </div>
+        <div class="example-container mat-elevation-z8">
+          <mat-table [dataSource]="dataSource" matSort>
+            <!-- Branch Column -->
+            <ng-container matColumnDef="SR_NO">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >S.No.</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row"> {{ row.SR_NO }} </mat-cell>
+            </ng-container>
+
+            <!-- Branch Type Column -->
+            <ng-container matColumnDef="LOOKUP_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >Lookup Name</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row"> {{ row.LOOKUP_NAME }} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="LOOKUP_VALUE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >Lookup Value</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row">
+                {{ row.LOOKUP_VALUE }}
+              </mat-cell>
+            </ng-container>
+
+            <!-- Branch Type Column -->
+            <ng-container matColumnDef="LOOKUP_DESCRIPTION">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >Lookup Description</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row">
+                {{ row.LOOKUP_DESCRIPTION }}
+              </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="STATUS">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >Status</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row">
+                <span [ngClass]="row.STATUS === 'Y' ? 'active-status' : 'inactive-status'">{{ row.STATUS === "Y" ? "Active" : "In-Active" }}</span>
+              </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="LOOKUP_HEADERS_RECID">
+              <mat-header-cell *matHeaderCellDef mat-sort-header
+                >Action</mat-header-cell
+              >
+              <mat-cell *matCellDef="let row">
+                <span (click)="enabledisable(row)" *ngIf="row.STATUS==='N'" style="cursor: pointer;" class="active-status">Enable</span>
+                <span (click)="enabledisable(row)" *ngIf="row.STATUS==='Y'" style="cursor: pointer;" class="inactive-status">Disable</span>
+              </mat-cell>
+            </ng-container>
+            
+
+            <mat-header-row
+              *matHeaderRowDef="displayedColumns"
+            ></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+            <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+          </mat-table>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+          showFirstLastButtons></mat-paginator>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="999999" pageSize="10"
+            [showTotalPages]="3" showFirstLastButtons>
+          </mat-paginator>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>

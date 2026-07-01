@@ -1,0 +1,225 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">Mailer Content</div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn">Excel Export</button>
+        <button (click)="resetmailerContent()" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Mailer Contents</button>
+      </div>
+    </div>
+    <div class="search-filters">
+
+      <form [formGroup]="searchMailForm" (ngSubmit)="OnSearchGridData()">
+        <div class="row m-0 py-2">
+          <div class="col-md-3">
+
+            <label class="form-label">Partner Type</label>
+         
+            <ng-select [items]="CategoryDropdown"
+            [searchFn]="customSearchFn"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="Select Partner Type"
+            formControlName="SearchPartnerType" [clearable]="true">
+            </ng-select>
+          </div>
+
+
+          <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <!-- <select formControlName="SearchStatus" class="form-control">
+              <option value="">Select Status</option>
+              <option value="1">Active</option>
+              <option value="0">In-active</option>
+            </select> -->
+            <ng-select [items]="CategoryDropdown"
+            [searchFn]="customSearchFn"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="SearchStatus" [clearable]="true">
+            </ng-select>
+          </div>
+
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-primary search-button">Search</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="search-filters">
+      <div class="col-md-12 p-0  grid-details">
+            <div class="example-header">
+              <mat-form-field>
+                <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+              </mat-form-field>
+            </div>
+            <div class="example-container mat-elevation-z8">
+              <mat-table [dataSource]="dataSource" matSort>
+                 <!-- Branch Column -->
+                 <ng-container matColumnDef="PARTNER_TYPE">
+                  <mat-header-cell  *matHeaderCellDef mat-sort-header>Partner Type</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.HEADER_CODE}} </mat-cell>
+                </ng-container>
+
+
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="SENDER">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Sender Email</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.GTM_CODE}} </mat-cell>
+                </ng-container>
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="SUBJECT">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Subject Line</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="STATUS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                </ng-container>
+
+
+                <ng-container matColumnDef="ID">
+                  <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                  <mat-cell><div class="d-flex">
+                    <span><img src="../assets/images/eye.png" class="cursor-pointer"></span>
+                    <span><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                    <span><img src="../assets/images/trash.png" class="cursor-pointer"></span>
+                    </div></mat-cell>
+                  <td mat-footer-cell *matFooterCellDef></td>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+              </mat-table>
+
+              <mat-paginator [pageSizeOptions]="[10]"></mat-paginator>
+            </div>
+          </div>
+        </div>
+
+
+
+  </div>
+</div>
+
+
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 900px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">{{AddEdit=="Add"?"Add":"Update"}} Mailer Contents</h5>
+        <button
+              type="button"
+              class="close"
+              aria-label="Close"
+              data-bs-dismiss="modal"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+      </div>
+      <form [formGroup]="AddContent" (ngSubmit)="addContent()">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <label class="form-label">Partner Type<sup>*</sup></label>
+              <!-- <select
+                [ngStyle]="{'border-color': this.getPartnerType?.invalid &&  this.getPartnerType?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="PartnerType" class="form-control">
+                <option value="">Select Partner Type</option>
+                <option [value]="item?.id" *ngFor="let item of PartnerTpedropdown">{{item?.value}}</option>
+              </select> -->
+
+              <ng-select [items]="CategoryDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Partner Type"
+              formControlName="PartnerType" [clearable]="true">
+              </ng-select>
+            </div>
+
+            <div class="invalidform" *ngIf="getPartnerType?.invalid && submitted ">
+              <span *ngIf="getPartnerType?.errors?.['required']">
+                PartnerType Is Required.
+              </span>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Subject Line<sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': this.getsubjectF?.invalid &&  this.getsubjectF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="SubjectLine" type="text" class="form-control" placeholder="Enter Subject Line">
+            </div>
+
+
+            <div class="invalidform" *ngIf="getsubjectF?.invalid && submitted ">
+              <span *ngIf="getsubjectF?.errors?.['required']">
+                Subject Is Required.
+              </span>
+            </div>
+
+            <div class="col-md-12 mt-3">
+              <div class="contentt">
+                <label class="form-label">Contents<sup>*</sup></label>
+
+                <div class="NgxEditor__Wrapper">
+                  <ngx-editor-menu
+                  [editor]="editor"
+                  [toolbar]="toolbar"
+                  [style.width]="editorMenuWidth"
+                  [style.height]="editorMenuHeight">
+                </ngx-editor-menu>
+
+                <ngx-editor
+
+                  [editor]="editor"
+                  formControlName="Contents"
+                  [disabled]="false"
+                  [placeholder]="''"
+                  [style.width]="editorWidth"
+                  [style.height]="editorHeight">
+                </ngx-editor>
+
+                </div>
+              </div>
+              <span class="maxsize">(Max size:2000 char)</span>
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Sender Email<sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': this.SenderEmailF?.invalid &&  this.SenderEmailF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="SenderEmail" type="email" class="form-control" placeholder="Enter Email Address" />
+            </div>
+            <div class="invalidform" *ngIf="SenderEmailF?.invalid && submitted ">
+              <span *ngIf="SenderEmailF?.errors?.['required']">
+                Email Address Is Required.
+              </span>
+            </div>
+
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label d-block w-100">IsActive</label>
+              <input formControlName="Status" type="checkbox" class="checkbox">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary mw-100">{{AddEdit=="Add"?"Add":"Update"}} </button>
+          <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+            data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+
+
+    </div>
+  </div>
+</div>

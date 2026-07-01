@@ -1,0 +1,305 @@
+<div class="container p-3">
+  <div class="d-flex align-items-center justify-content-between">
+    <div class="pageheading"> User</div>
+    <div>
+      <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" (click)="ExcelExport()">Export Excel</button>
+    </div>
+  </div>
+  <div class="search-filters">
+    <form [formGroup]="searchAMForm" (ngSubmit)="OnSearchGridData()">
+      <div class="row mt-2 homepage">
+        <div class="col-md-4">
+          <label class="form-label">Branch</label>
+          <ng-select [items]="BranchDropdown" [searchFn]="customSearch" bindLabel="BRANCHCODE" bindValue="ID"
+            placeholder="Select Branch" formControlName="SearchBranch" [clearable]="true"
+            (clear)="this.searchAMForm.get('SearchBranch')?.setValue(0)">
+          </ng-select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label"> Status</label>
+          <ng-select [items]="Status" [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+            placeholder="Select Status" formControlName="SearchStatus" [clearable]="true"
+            (clear)="this.searchAMForm.get('SearchStatus')?.setValue(0)">
+          </ng-select>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary search-button">Search</button>
+          <button type="submit" class="btn btn-primary search-button cancel-btn ms-2" (click)="Clear()">Clear</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+  <div class="search-filters">
+    <div class="col-md-12 p-0  grid-details">
+      <div class="example-header">
+        <mat-form-field>
+          <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+        </mat-form-field>
+      </div>
+      <div class="example-container mat-elevation-z8 diplay-table">
+        <mat-table [dataSource]="dataSource" matSort>
+          <!-- Branch Column -->
+          <ng-container matColumnDef="USERNAME">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>User Name</mat-header-cell>
+            <mat-cell *matCellDef="let row" [matTooltip]=" row.USERNAME"> {{ row.USERNAME.length > 25 ? (row.USERNAME | slice:0:25) + '...' : row.USERNAME }}</mat-cell>
+          </ng-container>
+
+          <!-- Branch Type Column -->
+          <ng-container matColumnDef="NAME">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Full Name</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.NAME}} </mat-cell>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="EMAILID">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Email</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.EMAILID}} </mat-cell>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="DESIGNATION">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Description</mat-header-cell>
+            <mat-cell *matCellDef="let row" [matTooltip]="row.DESIGNATION"> {{ row.DESIGNATION?.length > 20 ? (row.DESIGNATION | slice:0:20) + '...' : row.DESIGNATION }} </mat-cell>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="BRANCH_COUNT">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Mapped Branch</mat-header-cell>
+            <mat-cell *matCellDef="let row"> <span class="mapped-branch-count" data-bs-toggle="modal" data-bs-target="#ZoneModel" (click)="GetBranchList(row)">{{row.BRANCH_COUNT}}</span> </mat-cell>
+          </ng-container>
+
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="ROLE">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Role </mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.ROLE}} </mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="ZONENAME">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Zone</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.ZONENAME}} </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="REGION">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Region</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.REGION}} </mat-cell>
+          </ng-container>
+          <!-- Channel Column -->
+          <ng-container matColumnDef="PHONENO">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Mobile</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.PHONENO}} </mat-cell>
+          </ng-container>
+
+
+
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="STATUS">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+            <mat-cell *matCellDef="let row" ><span [ngClass]="row.STATUS === 'Y' ? 'active-status' : 'inactive-status'">{{row.STATUS==="Y"? "Active":"In-Active"}}</span> </mat-cell>
+          </ng-container>
+   
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+        <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+        showFirstLastButtons></mat-paginator>
+
+        <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+          [showTotalPages]="3" showFirstLastButtons>
+        </mat-paginator>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- Add AM User Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModal">{{AddEditFlag}} User</h5>
+        <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+      <form [formGroup]="AddAMform">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <label class="form-label">Email <sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': AddEmailF?.errors?.['pattern'] && this.AddEmailF?.invalid &&  this.AddEmailF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddEmail" type="text" class="form-control" placeholder="Enter Email Address" />
+              <div class="invalidform" *ngIf="AddEmailF?.invalid && IsAMUserSubmitted ">
+                <span *ngIf="AddEmailF?.errors?.['required']">
+                  Email Is Required.
+                </span>
+              </div>
+
+
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mobile No<sup>*</sup></label>
+              <input (keypress)="onlyNumber($event)"
+                [ngStyle]="{'border-color': AddMobileNoF?.errors?.['pattern'] && this.AddMobileNoF?.invalid &&  this.AddMobileNoF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddMobileNo" type="text" class="form-control" placeholder="Enter Mobile Number" />
+              <div class="invalidform" *ngIf="AddMobileNoF?.invalid && IsAMUserSubmitted">
+                <span *ngIf="AddMobileNoF?.errors?.['required']">
+                  Mobile No Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role <sup>*</sup></label>
+              <ng-select [items]="RoleDropdownData"  bindLabel="VALUE" bindValue="VALUE"
+                placeholder="Select Role " formControlName="Role" [clearable]="true" >
+              </ng-select>
+              <div class="invalidform" *ngIf="AddZoneF?.invalid && IsAMUserSubmitted ">
+                <span *ngIf="AddZoneF?.errors?.['required']">
+                  Role Is Required.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 ">
+              <label class="form-label">Full Name<sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': this.AddFullNameF?.invalid &&  this.AddFullNameF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddFullName" type="text" class="form-control" placeholder="Enter Name " />
+              <div class="invalidform" *ngIf="AddFullNameF?.invalid &&IsAMUserSubmitted ">
+                <span *ngIf="AddFullNameF?.errors?.['required']">
+                  Full Name Is Required.
+                </span>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Password <sup>*</sup></label>
+              <div class="d-flex align-items-center justify-content-between">
+              <input 
+                [ngStyle]="{'border-color': this.AddPasswordF?.invalid &&  this.AddPasswordF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddPassword" *ngIf="Text && AddEditFlag==='Add'?'text':'password'" type="{{Text}}" class="form-control" placeholder="Enter Password" />
+                <span class="edit-icon" *ngIf="Text==='password'" (click)="Showpass()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                  <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                </svg></span>
+              </div>
+                <div class="invalidform" *ngIf="AddPasswordF?.invalid && IsAMUserSubmitted ">
+                <span *ngIf="AddPasswordF?.errors?.['required']">
+                  Password Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Zone <sup>*</sup></label>
+              <ng-select [items]="ZoneList" (change)="GetRegion($event)" [searchFn]="customFn" bindLabel="ZONENAME" bindValue="ZONEID"
+                placeholder="Select Zone" formControlName="AddZone" [clearable]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="ZoneNameF?.invalid &&IsAMUserSubmitted ">
+                <span *ngIf="ZoneNameF?.errors?.['required']">
+                  Zone Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Region<sup>*</sup></label>
+              <ng-select [items]="RegionList" [searchFn]="custom" bindLabel="REGION" bindValue="REGIONID"
+                placeholder="Select Region" formControlName="AddRegion" [clearable]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="RegionF?.invalid &&IsAMUserSubmitted ">
+                <span *ngIf="RegionF?.errors?.['required']">
+                  Region Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Branch Name<sup>*</sup></label>
+              <!-- <ng-multiselect-dropdown #multiSelect [placeholder]="'Select Branch'" [data]="BranchDropdownForm" formControlName="AddBranch"
+            [settings]="settings" [disabled]="false"
+                (onSelectAll)="onSelectAll($event)"
+                (onDeSelectAll)="onDeSelectAll($event)"
+                (onSelect)="onItemSelect($event)"
+                (onDeSelect)="onItemDeSelect($event)"
+                >
+              </ng-multiselect-dropdown> -->
+              <ng-select [items]="BranchDropdownForm"
+              [placeholder]="'Select Branch'"  
+              (change)="onItemSelect($event)"
+              [multiple]="true" bindLabel="BRANCHCODE"
+               bindValue="ID"
+              placeholder="Select Role " 
+               formControlName="AddBranch" [clearable]="true">
+            </ng-select>
+
+
+              <div class="invalidform" *ngIf="AddBranchF?.invalid && IsAMUserSubmitted">
+                <span *ngIf="AddBranchF?.errors?.['required']">
+                  Branch Name Is Required.
+                </span>
+              </div>
+            </div>
+
+
+
+       
+
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label">Description <sup>*</sup></label>
+              <input
+                [ngStyle]="{'border-color': this.AddDescriptionF?.invalid &&  this.AddDescriptionF?.touched?'#ed2626':'#E0E2E7'}"
+                formControlName="AddDescription" type="text" class="form-control" placeholder="Enter Description " />
+              <div class="invalidform" *ngIf="AddDescriptionF?.invalid && IsAMUserSubmitted ">
+                <span *ngIf="AddDescriptionF?.errors?.['required']">
+                  description Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <label class="form-label d-block w-100">Status</label>
+              <input formControlName="SaveStatus" type="checkbox" placeholder="Enter Header Code" />
+            </div>
+
+
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary mw-100" (click)="OnAddAMUser()" *ngIf="AddEditFlag==='Add'">{{AddEditFlag}}</button>
+          <button type="submit" class="btn btn-primary mw-100" (click)="UpdateUser()" *ngIf="AddEditFlag==='Update'">{{AddEditFlag}}</button>
+          <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+            data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="modal fade mappingmodel" id="ZoneModel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Mapped Branch List </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ol class="list-group list-group-numbered">
+          <li class="list-group-item" *ngFor="let item of BranchList">{{item.BRANCHNAME}}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+

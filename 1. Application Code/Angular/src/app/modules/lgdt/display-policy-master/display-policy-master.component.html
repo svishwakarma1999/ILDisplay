@@ -1,0 +1,864 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">Display Policy Master</div>
+      <div>
+        <!-- <button class="mx-1 btn btn-primary generate-btn">Generate Report</button> -->
+        <a href="assets/DISPLAY_POLICY_MASTER_UPLOAD (2).xlsx" download="DISPLAY_POLICY_MASTER_UPLOAD (2).xlsx" target="_blank">
+          <button class="AddbulkPolicy mx-1 btn btn-primary">
+            Download Template
+          </button>
+        </a>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" data-bs-toggle="modal"
+          data-bs-target="#uploadBulkId" (click)="resetBulkUploadModel()">
+          Add bulk display policy
+        </button>
+        <button class="AddbulkPolicy mx-1 btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddDisplayPolicy"
+          (click)="resetAddDisplayModelForm()">
+          Add display policy
+        </button>
+      </div>
+    </div>
+    <div class="search-filters">
+      <div class="row m-0">
+        <!-- <span class="overtext">Search</span> -->
+        <form [formGroup]="searchDisplayPolicyForm" (ngSubmit)="OnSearchGridData()">
+          <div class="row homepage">
+            <div class="col-md-3 search-col">
+              <label class="form-label">Branch</label>
+              <!-- <select  formControlName="SearchBranch" class="form-control">
+                <option value=0>Select Branch</option>
+                <option [value]="item?.ID" *ngFor="let item of BranchDropdown">
+                  {{ item?.VALUE }}
+                </option>
+              </select> -->
+       <!-- <ng-select [items]="BranchDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="elect branch"
+              formControlName="SearchBranch"
+              [clearable]="searchDisplayPolicyForm.get('SearchBranch')?.value === 0 ?false : true">
+          </ng-select> -->
+
+          <ng-select [items]="BranchDropdown"
+              [searchFn]="custom"
+              bindLabel="BRANCHCODE"
+              bindValue="ID"
+              placeholder="Select Branch"
+              formControlName="SearchBranch" [clearable]="true" (clear)="this.searchDisplayPolicyForm.get('SearchBranch')?.setValue(0)">
+         </ng-select>
+
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">Sales Channnel</label>
+              <!-- <select formControlName="SearchsalesChannel" class="form-control">
+                <option value=0>All</option>
+                <option [value]="item?.
+                ID" *ngFor="let item of ChannelDropdown">
+                  {{ item?.VALUE }}
+                </option>
+              </select> -->
+
+          <ng-select [items]="ChannelDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Channel"
+              formControlName="SearchsalesChannel" [clearable]="true"  (clear)="this.searchDisplayPolicyForm.get('SearchsalesChannel')?.setValue(0)">
+         </ng-select>
+
+            </div>
+
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">Grade</label>
+              <!-- <select formControlName="SearchGrade" class="form-control">
+                <option value=0>Select Grade </option>
+                <option [value]="item?.ID" *ngFor="let item of GradeDropdown">
+                  {{ item?.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="GradeDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Grade"
+              formControlName="SearchGrade" [clearable]="true"  (clear)="this.searchDisplayPolicyForm.get('SearchGrade')?.setValue(0)">
+              </ng-select>
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">Branch Type</label>
+              <!-- <select formControlName="SearchBranchType" class="form-control">
+                <option value=0>Select Branch Type</option>
+                <option [value]="item?.ID" *ngFor="let item of BranchTypeDropdown">
+                  {{ item?.VALUE }}
+                </option>
+              </select> -->
+              <ng-select [items]="BranchTypeDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Branch Type"
+              formControlName="SearchBranchType" [clearable]="true"  (clear)="this.searchDisplayPolicyForm.get('SearchBranchType')?.setValue(0)">
+              </ng-select>
+
+
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">Product</label>
+              <!-- <select (change)="GetModelchange($event)" formControlName="SearchProduct" class="form-control">
+                <option value=0>All</option>
+                <option [value]="item?.ID" *ngFor="let item of ProductDropdown">
+                  {{ item?.VALUE }}
+                </option>
+              </select> -->
+
+
+              <ng-select [items]="ProductDropdown"
+              (change)="GetModelchange($event)"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Product"
+              formControlName="SearchProduct" [clearable]="true"  (clear)="OnProductclear()">
+              </ng-select>
+            </div>
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">Model</label>
+              <ng-select [items]="ModelDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Size"
+              formControlName="SearchModel"  >
+         </ng-select>
+            </div>
+
+
+
+            <div class="col-md-3 search-col">
+              <label class="form-label">From Date</label>
+              <input formControlName="SearchfromDate" type="date" class="form-control" (change)="onStartDateChange($event)" onkeydown="return false"/>
+            </div>
+            <div class="col-md-3 search-col">
+              <label class="form-label">To Date </label>
+              <input formControlName="SearchtoDate" type="date" class="form-control" [min]="minToDate" onkeydown="return false"/>
+            </div>
+            <div class="col-md-3" style="margin-top: 5px;">
+              <button   type="submit" class="btn btn-primary search-button mt-0">
+                Search
+              </button>
+              <button (click)="Clear()" type="submit" class="btn btn-primary mt-0 search-button cancel-btn ms-2">Clear</button>
+
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="search-filters">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="pageheading">Display Policy Master List</div>
+        <div>
+          <button class="AddbulkPolicy mx-1 btn btn-primary export-btn" (click)="Export()">Export excel</button>
+        </div>
+      </div>
+
+      <div class="col-md-12 p-0  grid-details">
+        <div class="example-header">
+          <mat-form-field>
+            <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+          </mat-form-field>
+        </div>
+        <div class="example-container mat-elevation-z8 diplay-table">
+          <mat-table [dataSource]="dataSource" matSort>
+
+            <!-- Branch Column -->
+            <ng-container matColumnDef="BRANCHCODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Branch </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+            </ng-container>
+
+            <!-- Branch Type Column -->
+            <ng-container matColumnDef="BRANCHTYPE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Type</mat-header-cell>
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BRANCHTYPE}}"> {{row.BRANCHTYPE}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="CHANNELNAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Channel </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.CHANNELNAME}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="PRODUCT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Product </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="GRADENAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Grade </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.GRADENAME}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="MODELNO">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Model </mat-header-cell>
+              <!-- <mat-cell *matCellDef="let row"> {{row.MODELNO}} </mat-cell> -->
+
+              <mat-cell *matCellDef="let row" matTooltip="{{row.MODEL}}">
+                {{row.MODELNO?.length > 12 ?
+                (row.MODELNO | slice:0:12) + '...' : row.MODELNO }}
+              </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <!-- <ng-container matColumnDef="BILL_TO_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Bill To Name </mat-header-cell>
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}"> {{row.BILL_TO_NAME?.length > 12 ? (row.BILL_TO_NAME | slice:0:12) + '...' : row.BILL_TO_NAME }} </mat-cell>
+            </ng-container> -->
+
+            <ng-container matColumnDef="BILL_TO_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Name </mat-header-cell>
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}"> {{row.BILL_TO_NAME?.length > 15 ?
+                (row.BILL_TO_NAME | slice:0:15) + '...' : row.BILL_TO_NAME }} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="BILL_TO_CODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Bill To Code </mat-header-cell>
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_CODE}}">{{row.BILL_TO_CODE}}  </mat-cell>
+            </ng-container>
+            <!-- Channel Column -->
+            <ng-container matColumnDef="EFFECTIVE_FROM_DT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Effective From </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.EFFECTIVE_FROM_DT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="EFFECTIVE_TO_DT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Effective To </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.EFFECTIVE_TO_DT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DISPLAY_DISCOUNT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Display Discount1  </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DISPLAY_DISCOUNT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DP_VALUE1">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> DP Value1 </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DP_VALUE1}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DISPLAY_DISCOUNT1">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Display Discount2 </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DISPLAY_DISCOUNT1}} </mat-cell>
+            </ng-container>
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DP_VALUE2">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> DP Value2 </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DP_VALUE2}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DISPLAY_DISCOUNT2">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Display Discount3 </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DISPLAY_DISCOUNT2}} </mat-cell>
+            </ng-container>
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DP_VALUE3">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> DP Value3 </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DP_VALUE3}} </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="POLICY_ID">
+              <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+              <mat-cell *matCellDef="let row"><div class="d-flex">
+                <span (click)="OnView(row)" ><img src="../assets/images/eye.png" class="cursor-pointer"></span>
+            <!-- <span (click)="OnEdit(row)" ><img src="../assets/images/pen.png" class="cursor-pointer"></span> -->
+                <span (click)="OnDelete(row)" ><img src="../assets/images/trash.png" class="cursor-pointer"></span>
+                </div></mat-cell>
+              <td mat-footer-cell *matFooterCellDef></td>
+            </ng-container>
+
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          </mat-table>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+          showFirstLastButtons></mat-paginator>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+            [showTotalPages]="3" showFirstLastButtons>
+          </mat-paginator>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Uplaod bulk Modal -->
+
+<div class="modal fade" id="uploadBulkId" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" role="document">
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Bulk Display Policy</h5>
+          <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="dropFile">
+            <span class="upload-file-icon"><img src="../assets/images/down.png"></span>
+            <input type="file" #filDropRef id="filDropRef" [(ngModel)]="SelectedFile"
+              [ngModelOptions]="{ standalone: true }" multiple (change)="fileBrowserHandler($event)" />
+            <p class="mx-0 my-1">Drag and drop file here,or</p>
+            <p class="choose-text">
+              {{ getFileName === null ? "Choose File" : getFileName }}
+            </p>
+
+          </div>
+          <div class="text-center pt-2">
+          <button class="btn btn-primary mw-100 my-1" type="submit" (click)="OnUploadingSubmitFile()">
+            Upload
+          </button>
+          <span class="support-file">Suppoted Files: XLS, XLXS</span>
+        </div>
+        </div>
+      </div>
+
+  </div>
+</div>
+
+<!-- Add display policy master Modal -->
+<div class="modal fade" id="AddDisplayPolicy" tabindex="-1" aria-labelledby="AddDisplayPolicy" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 900px">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="AddDisplayPolicy">
+          {{modalTitle}} Display Policy Master
+        </h5>
+        <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form [formGroup]="AdddisplayPolicyform" (ngSubmit)="onAddDisplayPolicy()">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-4">
+              <label class="form-label">Branch<sup>*</sup></label>
+              <!-- <select (change)="getBiiltoCode($event)"
+               [ngStyle]="{
+                  'border-color':
+                    this.AddBranchF?.invalid && this.AddBranchF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="AddBranch" class="form-control">
+                <option value="">Select Branch</option>
+                <option *ngFor="let item of BranchDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+              <ng-select [items]="BranchDropdownForm"
+              (change)="getBiiltoCode($event)"
+              [searchFn]="custom"
+              bindLabel="BRANCHCODE"
+              bindValue="ID"
+              placeholder="Select Branch"
+              formControlName="AddBranch" [clearable]="true" (clear)="OnBranchClr()">
+              </ng-select>
+              <div class="invalidform" *ngIf="AddBranchF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddBranchF?.errors?.['required']">
+                  Branch Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="false">
+              <label class="form-label">Bill to Code  <sup>*</sup></label>
+              <!-- <select id="idSelect"  [ngStyle]="{'border-color':AddBilltoCodeF?.invalid && AddBilltoCodeF?.touched? '#ed2626': '#E0E2E7'}"
+                    formControlName="AddBilltoCode" class="form-control">
+                <option value="">Select Bill to Code</option>
+                <option *ngFor="let item of BilltoCodeDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="BilltoCodeDropdown"
+
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="BILL_TO_CODE"
+              placeholder="Select Bill to Code"
+              formControlName="AddBilltoCode" [clearable]="true">
+              </ng-select>
+
+              <div class="invalidform" *ngIf="AddBilltoCodeF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddBilltoCodeF?.errors?.['required']">
+                  Bill to Code Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mobile-mt-10">
+              <label class="form-label">Branch Type<sup>*</sup></label>
+
+              <!-- <select [ngStyle]="{
+                  'border-color':
+                    this.AddBranchTypeF?.invalid && this.AddBranchTypeF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="AddBranchType" class="form-control">
+                <option value="">Select Branch Type</option>
+                <option *ngFor="let item of BranchTypeDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="BranchTypeForm"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Branch Type"
+              formControlName="AddBranchType" [clearable]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="AddBranchTypeF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddBranchTypeF?.errors?.['required']">
+                  Branch Type Name Is Required.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-4  mt-3">
+              <label class="form-label">Channel<sup>*</sup></label>
+              <!-- <select [ngStyle]="{
+                  'border-color':
+                    this.AddChannelF?.invalid && this.AddChannelF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="AddChannel" class="form-control">
+                <option value="">Select Channel</option>
+                <option *ngFor="let item of ChannelDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="ChannelDropdownform"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Channel"
+              formControlName="AddChannel" [clearable]="true">
+              </ng-select>
+              <div class="invalidform" *ngIf="AddChannelF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddChannelF?.errors?.['required']">
+                  Channel Name Is Required.
+                </span>
+              </div>
+            </div>
+
+
+
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Product<sup>*</sup></label>
+
+                <!-- <select (change)="GetModelOnchange($event)" [ngStyle]="{
+                  'border-color':
+                    this.AddProductF?.invalid && this.AddProductF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="AddProduct" type="text" class="form-control">
+                  <option value=''>Select Product </option>
+                  <option [value]="item?.ID" *ngFor="let item of ProductDropdown">
+                    {{ item?.VALUE }}
+                  </option>
+                </select> -->
+                <ng-select [items]="ProductDropdownform"
+                (change)="GetModelOnchange($event)"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select Product "
+                formControlName="AddProduct" [clearable]="true" (clear)="OnClearPro()">
+                </ng-select>
+
+              <div class="invalidform" *ngIf="AddProductF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddProductF?.errors?.['required']">
+                  Product Name Is Required.
+                </span>
+              </div>
+            </div>
+
+
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Model  <sup>*</sup></label>
+              <!-- <select [ngStyle]="{'border-color':AddModelF?.invalid && AddModelF?.touched? '#ed2626': '#E0E2E7'}"
+              formControlName="AddModel" class="form-control">
+                <option value="">Select model</option>
+                <option *ngFor="let item of ModelDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="ModelDropdownForm"
+
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Modal "
+              formControlName="AddModel" [clearable]="true">
+              </ng-select>
+
+              <div class="invalidform" *ngIf="AddModelF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddModelF?.errors?.['required']">
+                  Model Name Is Required.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Grade<sup>*</sup></label>
+              <!-- <select [ngStyle]="{
+                  'border-color':
+                    this.AddGradeF?.invalid && this.AddGradeF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="AddGrade" class="form-control">
+                <option value="">Select Grade</option>
+                <option *ngFor="let item of GradeDropdown" [value]="item.ID">
+                  {{ item.VALUE }}
+                </option>
+              </select> -->
+
+              <ng-select [items]="GradeDropdownForm"
+
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Grade  "
+              formControlName="AddGrade" [clearable]="true">
+              </ng-select>
+
+              <div class="invalidform" *ngIf="AddGradeF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="AddGradeF?.errors?.['required']">
+                  Grade Name Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Effective from <sup>*</sup></label>
+              <input [ngStyle]="{
+                  'border-color':
+                    this.EffectiveFromDateF?.invalid &&
+                    this.EffectiveFromDateF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="EffectiveFromDate" type="date" class="form-control"(change)="onStartDateSave($event)" onkeydown="return false"/>
+              <div class="invalidform" *ngIf="EffectiveFromDateF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="EffectiveFromDateF?.errors?.['required']">
+                  Effective from date Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Effective to <sup>*</sup></label>
+              <input [ngStyle]="{
+                  'border-color':
+                    this.EffectivetoDateF?.invalid &&
+                    this.EffectivetoDateF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="EffectivetoDate" type="date" class="form-control" [min]="minToDate" onkeydown="return false"/>
+              <div class="invalidform" *ngIf="EffectivetoDateF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="EffectivetoDateF?.errors?.['required']">
+                  Effective to date Is Required.
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label"> Display Discount 1 (%) <sup>*</sup></label>
+              <input [ngStyle]="{
+                  'border-color':
+                    this.DisplayDiscountF?.invalid &&
+                    this.DisplayDiscountF?.touched
+                      ? '#ed2626'
+                      : '#E0E2E7'
+                }" formControlName="DisplayDiscount" type="text" class="form-control" placeholder="Enter Display Discount" pattern="^100(\.0{1,2})?$|^(\d{0,2}(\.\d{1,2})?)$"  (keypress)="numberOnly($event)"/>
+              <div class="invalidform" *ngIf="DisplayDiscountF?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DisplayDiscountF?.errors?.['required']">
+                  Display Discount Is Required.
+                </span>
+                <span *ngIf="DisplayDiscountF?.errors?.['pattern']">
+                  Please enter a numeric value from 0 to 100
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">DP Value 1 <sup>*</sup></label>
+
+              <input [ngStyle]="{
+                'border-color':
+                  this.DpValue1F?.invalid && this.DpValue1F?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" formControlName="DpValue1" class="form-control"  placeholder="Enter DP Value1" pattern="[0-9\s]*" (keypress)="onlyNumber($event)"/>
+
+              <div class="invalidform" *ngIf="DpValue1F?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DpValue1F?.errors?.['required']">
+                  DP Value1  Is Required.
+                </span>
+
+                <span *ngIf="DpValue1F?.errors?.['pattern']">
+                  Please Enter numeric value
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">Display Discount 2 (%) <sup>*</sup></label>
+
+              <input [ngStyle]="{
+                'border-color':
+                  this.DisplayDiscount1F?.invalid &&
+                  this.DisplayDiscount1F?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" formControlName="DisplayDiscount1" class="form-control"  placeholder="Enter Display Discount1" pattern="^100(\.0{1,2})?$|^(\d{0,2}(\.\d{1,2})?)$" (keypress)="numberOnly($event)" />
+
+
+              <div class="invalidform" *ngIf="DisplayDiscount1F?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DisplayDiscount1F?.errors?.['required']">
+                  Display Discount1 Is Required.
+                </span>
+                <span *ngIf="DisplayDiscount1F?.errors?.['pattern']">
+                  Please enter a numeric value from 0 to 100
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">DP Value 2  <sup>*</sup></label>
+              <input [ngStyle]="{
+                'border-color':
+                  this.DpValue2F?.invalid && this.DpValue2F?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" formControlName="DpValue2" class="form-control"  placeholder="Enter DP Value2" pattern="[0-9\s]*" (keypress)="onlyNumber($event)"/>
+
+
+              <div class="invalidform" *ngIf="DpValue2F?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DpValue2F?.errors?.['required']">
+                  DP Value2 Name Is Required.
+                </span>
+
+                <span *ngIf="DpValue2F?.errors?.['pattern']">
+                  Please Enter numeric value
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label"> Display Discount 3 (%) <sup>*</sup></label>
+              <input [ngStyle]="{
+                'border-color':
+                  this.DisplayDiscount2F?.invalid &&
+                  this.DisplayDiscount2F?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" formControlName="DisplayDiscount2" class="form-control"  placeholder="Enter display Discount2" pattern="^100(\.0{1,2})?$|^(\d{0,2}(\.\d{1,2})?)$" (keypress)="numberOnly($event)"/>
+
+
+              <div class="invalidform" *ngIf="DisplayDiscount2F?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DisplayDiscount2F?.errors?.['required']">
+                  Display Discount2  Is Required.
+                </span>
+                <span *ngIf="DisplayDiscount2F?.errors?.['pattern']">
+                  Please enter a numeric value from 0 to 100
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4 mt-3">
+              <label class="form-label">DP Value3 <sup>*</sup></label>
+              <input [ngStyle]="{
+                'border-color':
+                  this.DPValue3F?.invalid && this.DPValue3F?.touched
+                    ? '#ed2626'
+                    : '#E0E2E7'
+              }" formControlName="DPValue3" class="form-control" placeholder="Enter DP Value3" pattern="[0-9\s]*" (keypress)="onlyNumber($event)" />
+
+
+              <div class="invalidform" *ngIf="DPValue3F?.invalid && isAddDisplayFormSubmitted">
+                <span *ngIf="DPValue3F?.errors?.['required']">
+                  DP Value3 Is Required.
+                </span>
+
+                <span *ngIf="DPValue3F?.errors?.['pattern']">
+                  Please Enter numeric value
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button *ngIf="modalTitle == 'Add'" type="submit" class="btn btn-primary mw-100">Add</button>
+          <button *ngIf=" modalTitle == 'Update'" type="submit" class="btn btn-primary mw-100">Update</button>
+          <button id="myButton" type="button" class="btn btn-primary cancel-btn mw-100" data-bs-dismiss="modal">
+            close
+          </button>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Error Pop  -->
+
+
+<div class="modal fade" id="OpenTheGridFailedRecord" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" role="document" style="max-width: 950px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-black">Display Policy  Record's Stauts</h5>
+          <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="total-record d-flex align-items-center">
+            <p>Total Records : {{total===undefined? 0:total}}</p>
+            <p class="text-success">Success : {{totalssucess===undefined?0:totalssucess}}</p>
+            <p class="text-danger">Failed : {{totalsFailed===undefined?0:totalsFailed}}</p>
+            <button class="btn btn-primary export-btn ms-auto" (click)="Excel()">Export Excel</button>
+          </div>
+          <div class="search-filterss">
+            <div class="col-md-12 p-0  grid-details">
+
+              <div class="example-container mat-elevation-z8 diplay-table failed-record-table">
+                <mat-table [dataSource]="dataSources" matSort>
+
+                  <!-- Branch Column -->
+                  <ng-container matColumnDef="BRANCH">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Branch </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.BRANCH}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Branch Type Column -->
+                  <ng-container matColumnDef="BRANCH_TYPE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Type</mat-header-cell>
+                    <mat-cell *matCellDef="let row" matTooltip="{{row.BRANCH_TYPE}}"> {{row.BRANCH_TYPE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="CHANNEL">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Channel </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.CHANNEL}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="PRODUCT">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Product </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="GRADE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Grade </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.GRADE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="MODEL">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Model </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="EFFECTIVE_DATE_FROM">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Effective From </mat-header-cell>
+                    <mat-cell *matCellDef="let row" matTooltip="{{row.EFFECTIVE_DATE_FROM}}"> {{row.EFFECTIVE_DATE_FROM}} </mat-cell>
+                  </ng-container>
+
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="EFFECTIVE_DATE_TO">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Effeactive to </mat-header-cell>
+                    <mat-cell *matCellDef="let row" matTooltip="{{row.EFFECTIVE_DATE_TO}}"> {{row.EFFECTIVE_DATE_TO}} </mat-cell>
+                  </ng-container>
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="EFFECTIVE_FROM_DT">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Effective. From </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.EFFECTIVE_FROM_DT}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="DISPLAY_DISCOUNT1">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Display Discount </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DISPLAY_DISCOUNT1}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="DPVALUE1">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Dp Value1</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DPVALUE1}} </mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="DISPLAY_DISCOUNT3">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Display Dist2 </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DISPLAY_DISCOUNT3}} </mat-cell>
+                  </ng-container>
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="DPVALUE2">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> DP V2 </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DPVALUE2}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="DPVALUE3">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> DP V3 </mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.DPVALUE3}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="STATUS">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.STATUS}} </mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="ERROR_MESSAGE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header> Error descripption </mat-header-cell>
+                    <mat-cell *matCellDef="let row" matTooltip="{{row.ERROR_MESSAGE}}"> {{row.ERROR_MESSAGE===null?"_":row?.ERROR_MESSAGE}} </mat-cell>
+                  </ng-container>
+
+
+
+                  <mat-header-row *matHeaderRowDef="displayedColumnss"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumnss;"></mat-row>
+                </mat-table>
+
+                <mat-paginator [pageSizeOptions]="[10]" showFirstLastButtons></mat-paginator>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+
+          </div>
+        </div>
+     </div>
+  </div>
+</div>
+
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>
+
+

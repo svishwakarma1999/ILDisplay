@@ -1,0 +1,534 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">Planogram Approval</div>
+      <div>
+        <button (click)="export()" class="AddbulkPolicy mx-1 btn btn-primary export-btn">
+          Excel Export </button>
+      </div>
+    </div>
+
+      <div class="container p-0">
+        <ul class="nav nav-tabs mt-1" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="home-tab" data-bs-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true" (click)="getValue('0')">Pending</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="profile-tab" data-bs-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false" (click)="getValue('Approved')">Approval</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="contact-tab" data-bs-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false" (click)="getValue('Rejected')">Rejected</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="search-filters pb-3">
+
+        <form [formGroup]="EPApprovalSearchforms" (ngSubmit)="OnSearchGridData()">
+          <div class="row mt-2 homepage">
+            <div class="col-md-3">
+              <label class="form-label">Branch</label>
+              <ng-select [items]="BranchDropdown"
+              [searchFn]="custom"
+              bindLabel="BRANCHCODE"
+              bindValue="ID"
+              placeholder="Select Branch"
+              formControlName="SearchBranch" [clearable]="true" (clear)="this.EPApprovalSearchforms.get('SearchBranch')?.setValue(0)">
+         </ng-select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Product</label>
+              <ng-select [items]="ProductDropdown"
+              [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+              (change)="GetModel($event)"
+                placeholder="Select Product" formControlName="Searchproduct" [clearable]="true"
+                (clear)="OnClear()">
+              </ng-select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Size</label>
+              <ng-select [items]="searchModelDropdown"
+              [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+                placeholder="Select Model" formControlName="SearchModel" [clearable]="true"
+               >
+              </ng-select>
+            </div>
+              <div class="col-md-3">
+                <label class="form-label">From Date</label>
+              <input formControlName="SearchfromDate" type="date" class="form-control" (change)="onStartDateChange($event)" onkeydown="return false"/>
+              </div>
+            <div class="col-md-3 mt-3">
+                 <label class="form-label">To Date </label>
+              <input formControlName="SearchtoDate" type="date" class="form-control" [min]="minToDate" onkeydown="return false"/>
+              </div>
+            <div class="col-md-3 mt-3">
+               <button type="submit" class="btn btn-primary search-button">Search</button>
+               <button (click)="Clear()" type="submit" class="btn btn-primary search-button cancel-btn ms-2">Clear</button>
+           </div>
+          </div>
+
+        </form>
+      </div>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+          <!-- Home content -->
+          <div class="search-filters">
+            <div class="col-md-12 p-0  grid-details">
+                  <div class="example-header">
+                    <mat-form-field>
+                      <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+                    </mat-form-field>
+                  </div>
+                  <div class="example-container mat-elevation-z8 diplay-table">
+                    <mat-table [dataSource]="dataSource" matSort>
+                      <!-- Branch Column -->
+                      <ng-container matColumnDef="BRANCH">
+                        <mat-header-cell *matHeaderCellDef class="checkbox-width">
+                          <mat-checkbox [checked]="areAllRowsSelected()" (change)="selectAll($event.checked)"></mat-checkbox>
+                        </mat-header-cell>
+                        <mat-cell *matCellDef="let row" class="checkbox-width">
+                          <mat-checkbox [checked]="isRowSelected(row.ID)" (change)="toggleCheckbox(row.ID)"></mat-checkbox>
+                        </mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="ID">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Action</mat-header-cell>
+                        <mat-cell *matCellDef="let row">
+                           <span (click)="GetStatusts('Approved',row.ID)" ><img src="../assets/images/thumbs-up.png" class="me-2"></span>
+                          <span (click)="GetStatusts('Rejected', row.ID)"><img src="../assets/images/thumbs-down.png"></span>
+                        </mat-cell>
+                      </ng-container>
+
+                      <ng-container matColumnDef="ENTRY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Entry Date  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.ENTRY_DATE}} </mat-cell>
+                      </ng-container>
+
+                      <ng-container matColumnDef="BRANCHCODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Branch </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+                      </ng-container>
+                      <!-- Branch Type Column -->
+                      <ng-container matColumnDef="BILL_TO_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                      </ng-container>
+<!--
+                       <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Name </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Bill to Name </mat-header-cell>
+                        <!-- <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell> -->
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}">
+                          {{ row.BILL_TO_NAME.length > 20 ? (row.BILL_TO_NAME | slice:0:20) + '...' : row.BILL_TO_NAME }}
+                        </mat-cell>
+                      </ng-container>
+
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="GTM_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> GMT Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.GTM_CODE}}"> {{row.GTM_CODE?.length > 12 ?
+                (row.GTM_CODE | slice:0:12) + '...' : row.GTM_CODE }} </mat-cell>
+                      </ng-container>
+
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="PRODUCT_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Product  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.PRODUCT_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- <ng-container matColumnDef="MODEL">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Model  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="SIZE_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Size/Capacity  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.SIZE_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="QUANTITY">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Request Qty </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.QUANTITY}}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="LAST_APPROVED">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Last Approved</mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.LAST_APPROVED}}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="VALIDITY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Valid Date </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.VALIDITY_DATE}}</mat-cell>
+                      </ng-container>
+                     <!-- Channel Column -->
+                     <ng-container matColumnDef="REQUESTOR_NAME">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Requester Name</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.REQUESTOR_NAME}}</mat-cell>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="REQUESTOR_DATE">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Request Date</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.REQUESTOR_DATE}}</mat-cell>
+                    </ng-container>
+                      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                      <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                    </mat-table>
+                    <mat-paginator
+              [pageSizeOptions]="[10]"
+
+              *ngIf="dataSource?.data?.length <= 20 && pending == '0'"
+              conf
+              showFirstLastButtons
+            ></mat-paginator>
+
+
+            <mat-paginator
+
+              *ngIf="dataSource?.data.length > 20 && pending == '0'"
+              style-paginator
+              [length]="dataSource?.data?.length"
+              length="dataSource?.data.length"
+              pageSize="10"
+              [showTotalPages]="3"
+              [pageSizeOptions]="[10]"
+              showFirstLastButtons
+            >
+            </mat-paginator>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center my-3">
+                <button   [disabled]="this.selectedItems.length === 0"   class="btn btn-primary mw-100 approve-btn" (click)="GetStatust('Approved')" data-bs-target="#ApprovedRemarks" >Approve</button>
+                <button    [disabled]="this.selectedItems.length === 0" class="btn btn-primary mw-100 mx-2 reject-btn" (click)="GetStatust('Rejected')" data-bs-target="#ApprovedRemarks">Reject</button>
+              </div>
+        </div>
+
+        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+          <!-- Profile content -->
+
+          <div class="search-filters">
+            <div class="col-md-12 p-0  grid-details">
+                  <div class="example-header">
+                    <mat-form-field>
+                      <input matInput #searchText1 (input)="applyFilter1(searchText1.value)" placeholder="Filter">
+                    </mat-form-field>
+                  </div>
+                  <div    class="example-container mat-elevation-z8 diplay-table2">
+                    <mat-table [dataSource]="dataSource" matSort>
+                      <!-- Branch Column -->
+                      <ng-container matColumnDef="ENTRY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Entry Date  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.ENTRY_DATE}} </mat-cell>
+                      </ng-container>
+
+                      <ng-container matColumnDef="BRANCHCODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Branch </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+                      </ng-container>
+                      <!-- Branch Type Column -->
+                      <ng-container matColumnDef="BILL_TO_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                      </ng-container>
+
+                       <!-- <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Name </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Bill to Name </mat-header-cell>
+                        <!-- <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell> -->
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}">
+                          {{ row.BILL_TO_NAME.length > 20 ? (row.BILL_TO_NAME | slice:0:20) + '...' : row.BILL_TO_NAME }}
+                        </mat-cell>
+                      </ng-container>
+
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="GTM_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> GMT Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.GTM_CODE}}"> {{row.GTM_CODE?.length > 12 ?
+                (row.GTM_CODE | slice:0:12) + '...' : row.GTM_CODE }} </mat-cell>
+                      </ng-container>
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="PRODUCT_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Product  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.PRODUCT_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- <ng-container matColumnDef="MODEL">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Model  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="SIZE_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Size/Capacity  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.SIZE_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="QUANTITY">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Request Qty </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.QUANTITY}}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="VALIDITY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Valid Date </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.VALIDITY_DATE}}</mat-cell>
+                      </ng-container>
+                     <!-- Channel Column -->
+                     <ng-container matColumnDef="REQUESTOR_NAME">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Requester Name</mat-header-cell>
+                      <!-- <mat-cell *matCellDef="let row"> {{row.REQUESTOR_NAME}}</mat-cell> -->
+
+                      <mat-cell *matCellDef="let row" matTooltip="{{row.REQUESTOR_NAME}}">
+                        {{row.REQUESTOR_NAME?.length > 12 ?
+                        (row.REQUESTOR_NAME | slice:0:12) + '...' : row.REQUESTOR_NAME }}
+                      </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="PLANOGRAM_PENDING">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                       <span *ngIf="row.PLANOGRAM_PENDING !=='Approved' && row.PLANOGRAM_PENDING !== 'Rejected with BAM ' &&  row.PLANOGRAM_PENDING !== 'Rejected with BM' && row.PLANOGRAM_PENDING !== 'Rejected with RBH'">{{"Pending with" + " "+ row.PLANOGRAM_PENDING}}</span>
+                       <span *ngIf="row.PLANOGRAM_PENDING == 'Approved'" class="status approved-status">{{row.PLANOGRAM_PENDING}}</span>
+                       <!-- <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with BAM'" >{{row.PLANOGRAM_PENDING}}</span>
+                       <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with BM'" >{{row.PLANOGRAM_PENDING}}</span>
+                       <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with RBH'" >{{row.PLANOGRAM_PENDING}}</span> -->
+                       </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="REQUESTOR_DATE">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Request Date</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.REQUESTOR_DATE}}</mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="LAST_APPROVED">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Last Approved</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.LAST_APPROVED}}</mat-cell>
+                    </ng-container>
+                    <!-- <ng-container matColumnDef="BAM_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>BAM Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.BAM_REMARKS===null?'_':row.BAM_REMARKS}} </mat-cell>
+                    </ng-container> -->
+                    <ng-container matColumnDef="BM_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>BM Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.BM_REMARKS===null?'_':row.BM_REMARKS}} </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="RBH_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>RBH Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.RBH_REMARKS===null?'_':row.RBH_REMARKS}} </mat-cell>
+                    </ng-container>
+
+
+                      <mat-header-row *matHeaderRowDef="displayedColumnsApproved"></mat-header-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumnsApproved;"></mat-row>
+                      <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                    </mat-table>
+                    <mat-paginator
+          [pageSizeOptions]="[10]"
+
+          *ngIf="dataSource?.data?.length <= 20 && pending == 'Approved'"
+          conf
+          showFirstLastButtons
+        ></mat-paginator>
+
+        <mat-paginator
+
+          *ngIf="dataSource?.data.length > 20 && pending == 'Approved'"
+          style-paginator
+          [length]="dataSource?.data?.length"
+          length="dataSource?.data.length"
+          pageSize="10"
+          [showTotalPages]="3"
+          [pageSizeOptions]="[10]"
+          showFirstLastButtons
+        >
+        </mat-paginator>
+
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+          <!-- Contact content -->
+
+          <div class="search-filters">
+            <div class="col-md-12 p-0  grid-details">
+                  <div class="example-header">
+                    <mat-form-field>
+                      <input matInput #searchText2 (input)="applyFilter2(searchText2.value)" placeholder="Filter">
+                    </mat-form-field>
+                  </div>
+                  <div class="example-container mat-elevation-z8 diplay-table2">
+                    <mat-table [dataSource]="dataSource" matSort>
+                      <!-- Branch Column -->
+                      <ng-container matColumnDef="ENTRY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Entry Date  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.ENTRY_DATE}} </mat-cell>
+                      </ng-container>
+
+                      <ng-container matColumnDef="BRANCHCODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Branch </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BRANCHCODE}} </mat-cell>
+                      </ng-container>
+                      <!-- Branch Type Column -->
+                      <ng-container matColumnDef="BILL_TO_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                      </ng-container>
+
+                       <!-- <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Bill to Name </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="BILL_TO_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Bill to Name </mat-header-cell>
+                        <!-- <mat-cell *matCellDef="let row"> {{row.BILL_TO_NAME}} </mat-cell> -->
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}">
+                          {{ row.BILL_TO_NAME.length > 20 ? (row.BILL_TO_NAME | slice:0:20) + '...' : row.BILL_TO_NAME }}
+                        </mat-cell>
+                      </ng-container>
+
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="GTM_CODE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> GMT Code </mat-header-cell>
+                        <mat-cell *matCellDef="let row" matTooltip="{{row.GTM_CODE}}"> {{row.GTM_CODE?.length > 12 ?
+                (row.GTM_CODE | slice:0:12) + '...' : row.GTM_CODE }} </mat-cell>
+                      </ng-container>
+
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="PRODUCT_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Product  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.PRODUCT_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- <ng-container matColumnDef="MODEL">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Model  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+                      </ng-container> -->
+
+                      <ng-container matColumnDef="SIZE_NAME">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Size/Capacity  </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.SIZE_NAME}} </mat-cell>
+                      </ng-container>
+                      <!-- Channel Column -->
+                      <ng-container matColumnDef="QUANTITY">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Request Qty </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.QUANTITY}}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="VALIDITY_DATE">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header> Valid Date </mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.VALIDITY_DATE}}</mat-cell>
+                      </ng-container>
+                      <ng-container matColumnDef="LAST_APPROVED">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>Last Approved</mat-header-cell>
+                        <mat-cell *matCellDef="let row"> {{row.LAST_APPROVED}}</mat-cell>
+                      </ng-container>
+                     <!-- Channel Column -->
+                     <ng-container matColumnDef="REQUESTOR_NAME">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Requester Name</mat-header-cell>
+                      <mat-cell *matCellDef="let row" matTooltip="{{row.REQUESTOR_NAME}}">
+                        {{row.REQUESTOR_NAME?.length > 12 ?
+                        (row.REQUESTOR_NAME | slice:0:12) + '...' : row.REQUESTOR_NAME }}
+                      </mat-cell>
+                    </ng-container>
+
+                    <ng-container matColumnDef="PLANOGRAM_PENDING">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                      <mat-cell *matCellDef="let row">
+                        <!-- <span *ngIf="row.PLANOGRAM_PENDING !=='Approved' && row.PLANOGRAM_PENDING !== 'Rejected with BAM ' &&  row.PLANOGRAM_PENDING !== 'Rejected with BM' && row.PLANOGRAM_PENDING !== 'Rejected with RBH'">{{"Pending with" + " "+ row.PLANOGRAM_PENDING}}</span> -->
+                        <!-- <span *ngIf="row.PLANOGRAM_PENDING == 'Approved'" class="status approved-status">_</span> -->
+                        <!-- <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with BAM'" >{{row.PLANOGRAM_PENDING}}</span>  -->
+                        <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with BM'" >{{row.PLANOGRAM_PENDING}}</span>
+                        <span *ngIf="row.PLANOGRAM_PENDING == 'Rejected with RBH'" >{{row.PLANOGRAM_PENDING}}</span>
+                         </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="REQUESTOR_DATE">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>Request Date</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.REQUESTOR_DATE}}</mat-cell>
+                    </ng-container>
+                    <!-- <ng-container matColumnDef="BAM_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>BAM Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.BAM_REMARKS===null?'_':row.BAM_REMARKS}} </mat-cell>
+                    </ng-container> -->
+                    <ng-container matColumnDef="BM_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>BM Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.BM_REMARKS===null?'_':row.BM_REMARKS}} </mat-cell>
+                    </ng-container>
+                    <ng-container matColumnDef="RBH_REMARKS">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>RBH Remarks</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.RBH_REMARKS===null?'_':row.RBH_REMARKS}} </mat-cell>
+                    </ng-container>
+                      <mat-header-row *matHeaderRowDef="displayedColumnsRejected"></mat-header-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumnsRejected;"></mat-row>
+                      <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                    </mat-table>
+                    <mat-paginator
+                    [pageSizeOptions]="[10]"
+
+                    *ngIf="dataSource?.data?.length <= 20 && pending == 'Rejected'"
+                    conf
+                    showFirstLastButtons
+                  ></mat-paginator>
+
+                  <mat-paginator
+
+                    *ngIf="dataSource?.data.length > 20 && pending == 'Rejected'"
+                    style-paginator
+                    [length]="dataSource?.data?.length"
+                    length="dataSource?.data?.length"
+                    pageSize="10"
+                    [showTotalPages]="3"
+                    [pageSizeOptions]="[10]"
+                    showFirstLastButtons
+                  >
+                  </mat-paginator>
+                  </div>
+                </div>
+              </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+    <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+  </div>
+
+  <div class="modal fade" id="ApprovedRemarks" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add {{ "" +ApproveOrReject+ ""}} Remarks</h5>
+            <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="col-md-12 mt-1">
+              <label class="form-label">Remarks</label>
+            <textarea maxlength="150"  [(ngModel)]="Remarks" name="Remarks" #RemarksInput="ngModel" id="remarks" placeholder="Enter remarks..." class="form-control" required (keypress)="onKeyPress($event)"></textarea>
+            <!-- <span class="text-danger"
+            *ngIf="(RemarksInput.touched || RemarksInput.invalid) && RemarksInput.errors?.['required'] && IsSubmitedAppoved">
+            Remarks  is required
+        </span> -->
+        <div *ngIf="RemarksInput.errors?.['required']">
+          Remark can't start with a whitespace.
+        </div>
+            </div>
+            <div class="text-left pt-2 mt-2">
+            <button [disabled]="RemarksInput.invalid" *ngIf="ApprovedButton" class="btn btn-primary mw-100 my-1 approve-btn" type="submit" (click)="OnStatusApproved()">
+              Approve
+            </button>
+            <button [disabled]="RemarksInput.invalid" *ngIf="RjectButton"  class="btn btn-primary mw-100 my-1 reject-btn" type="submit" (click)="OnStatusApproved()">
+              Reject
+            </button>
+
+          </div>
+          </div>
+        </div>
+
+    </div>
+  </div>

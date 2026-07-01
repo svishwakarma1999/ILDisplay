@@ -1,0 +1,225 @@
+<div class="container ">
+  <div class="container-fluid p-0">
+    <div class="d-flex align-items-center justify-content-between pt-2">
+      <div class="pageheading">Retail Policy Master Report</div>
+      <div>
+        <button class=" mx-1 btn btn-primary export-btn" (click)="export()">Excel Export</button>
+
+
+      </div>
+    </div>
+    <div class="search-filters">
+      <!-- <span class="overtext">Search</span> -->
+      <form [formGroup]="searchReaitlReportForm" (ngSubmit)="OnSearchGridData()">
+        <div class="row m-0 p-0">
+
+          <div class="col-md-3 search-col">
+
+            <label class="form-label">Branch</label>
+
+            <ng-select [items]="BranchDropdown" [searchFn]="searchbranch" bindLabel="BRANCHCODE" bindValue="ID"
+              placeholder="All" formControlName="SearchBranch" [clearable]="true"
+              (clear)="this.searchReaitlReportForm.get('SearchBranch')?.setValue(0)">
+            </ng-select>
+          </div>
+
+          <div class="col-md-3 search-col">
+            <label class="form-label">Product </label>
+            <!-- <select formControlName="SearchProduct" class="form-control">
+              <option value="">Select Product</option>
+              <option [value]="item?.ID" *ngFor="let item of ProductDropdown">{{item?.VALUE}}
+              </option>
+            </select> -->
+            <ng-select [items]="ProductDropdown" [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+              placeholder="All" formControlName="SearchProduct" [clearable]="true"
+              (clear)="this.searchReaitlReportForm.get('SearchProduct')?.setValue(0)">
+            </ng-select>
+          </div>
+
+          <div class="col-md-3 search-col">
+
+            <label class="form-label">Status</label>
+            <!-- <select formControlName="SearchStatus" class="form-control">
+              <option value="">Select Channel</option>
+              <option [value]="item?.id" *ngFor="let item of SizeandCapacityDropdown">{{item?.name}}
+              </option>
+            </select> -->
+            <ng-select [items]="Status" [searchFn]="customSearchFn" bindLabel="VALUE" bindValue="ID"
+              placeholder="All" formControlName="SearchStatus" [clearable]="true"
+              (clear)="this.searchReaitlReportForm.get('SearchStatus')?.setValue(0)">
+            </ng-select>
+          </div>
+          <div class="col-md-3 search-col">
+
+            <label class="form-label">Request Number</label>
+            <input formControlName="SearchRequesNo" type="text" class="form-control"
+              placeholder="Enter request number" />
+          </div>
+
+
+
+          <div class="col-md-3 search-col">
+            <label class="form-label">From Date</label>
+            <input formControlName="SearchStartDate" type="date" class="form-control" />
+          </div>
+
+          <div class="col-md-3 search-col">
+            <label class="form-label">To Date</label>
+            <input formControlName="SearchEndDate" type="date" class="form-control" />
+          </div>
+          <div class="col-md-3 search-col">
+
+            <button type="submit" class="btn btn-primary search-button">Search</button>
+            <button type="submit" class="btn btn-primary search-button cancel-btn ms-2" (click)="Clear()">Clear</button>
+
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+
+    <div class="search-filters">
+      <div class="col-md-12 p-0  grid-details">
+        <div class="example-header">
+          <mat-form-field>
+            <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+          </mat-form-field>
+        </div>
+        <div class="example-container mat-elevation-z8 diplay-table">
+          <mat-table [dataSource]="dataSource" matSort>
+            <!-- Branch Column -->
+            <ng-container matColumnDef="i">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Sr. No</mat-header-cell>
+              <mat-cell *matCellDef="let row; let i = index"> {{ getSerialNumber(i) }} </mat-cell>
+            </ng-container>
+
+            <!-- Branch Column -->
+            <ng-container matColumnDef="BILL_TO_CODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Bill to Code</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="BILL_TO_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Bill to Name</mat-header-cell>
+          
+              <mat-cell *matCellDef="let row" matTooltip="{{row.BILL_TO_NAME}}">
+                {{ row.BILL_TO_NAME.length > 15 ? (row.BILL_TO_NAME| slice:0:15) + '...' : row.BILL_TO_NAME }}
+              </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="SUB_DEALER_CODE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Dealer Code</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.SUB_DEALER_CODE}} </mat-cell>
+            </ng-container>
+
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="SUB_DEALER_NAME">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Sub Dealer Name</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.SUB_DEALER_NAME}} </mat-cell>
+            </ng-container>
+
+            <!-- Branch Type Column -->
+            <ng-container matColumnDef="PRODUCT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Product</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT}} </mat-cell>
+            </ng-container>
+             <ng-container matColumnDef="SIZE_CAPACITY">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Size/Capacity</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.SIZE_CAPACITY}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="MODEL">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Model Suffix</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+            </ng-container>
+
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DISPLAY_UNIT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Display Unit</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DISPLAY_UNIT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="BILLING_UNIT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Billing Unit</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.BILLING_UNIT}} </mat-cell>
+            </ng-container>
+
+
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="TOTAL_UNIT">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Total Units</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.TOTAL_UNIT}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="DISCOUNT_PER">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Discount %</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.DISCOUNT_PER}} </mat-cell>
+            </ng-container>
+
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="M_COVERAGE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Merchandiser Coverage</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="STATUS">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="FROM_DATE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Effective From</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="TO_DATE">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Effective To</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="RM_STATUS">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>RM Status</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+            <!-- Channel Column -->
+            <ng-container matColumnDef="R_NUMBER">
+              <mat-header-cell *matHeaderCellDef mat-sort-header>Request Number</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+            </ng-container>
+
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+            <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+          </mat-table>
+
+          <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data.length <= 20" conf showFirstLastButtons></mat-paginator>
+          <mat-paginator *ngIf="dataSource?.data.length > 20" style-paginator length="999999" pageSize="10" [showTotalPages]="3" [pageSizeOptions]="[10]" showFirstLastButtons> </mat-paginator>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>

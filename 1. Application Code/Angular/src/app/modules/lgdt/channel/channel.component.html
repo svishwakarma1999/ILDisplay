@@ -1,0 +1,145 @@
+
+<div  class="jumbotron">
+    <div class="d-flex align-items-center justify-content-between p-2">
+      <div class="pageheading">Channel </div>
+      <div>
+        <button  class="btn btn-primary export-btn mx-2" (click)="ExcelExport()">Export Excel</button>
+          <button  class="btn btn-primary" (click)="clear()">Add Channel</button>
+      </div>
+    </div>
+    <div class="search-filters mx-3 py-3">
+      <form [formGroup]="Filter" (ngSubmit)="getList()">
+        <div class="row m-0">
+          <div class="col-md-4">
+            <label class="form-label">Channel Name </label>
+            <ng-select
+            [items]="searchChannelName"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="searchProduct" [clearable]="true">
+            </ng-select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <ng-select
+            [items]="Status"
+            bindLabel="VALUE"
+            bindValue="ID"
+            placeholder="All"
+            formControlName="Status" [clearable]="true">
+            </ng-select>
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-primary search-button">Search</button>
+            <button type="submit" class="btn btn-primary search-button cancel-btn ms-2" (click)="Clear()">Clear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="search-filters mx-3">
+      <div class="col-md-12 p-0  grid-details">
+            <div class="example-header">
+              <mat-form-field>
+                <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+              </mat-form-field>
+            </div>
+            <div class="example-container mat-elevation-z8">
+              <mat-table [dataSource]="dataSource" matSort>
+                <!-- Branch Column -->
+                <ng-container matColumnDef="SR_NO">
+                  <mat-header-cell  *matHeaderCellDef mat-sort-header>S.No.</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.SR_NO}} </mat-cell>
+                </ng-container>
+
+                <!-- Branch Type Column -->
+                <ng-container matColumnDef="CHANNELNAME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Channel Name</mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.CHANNELNAME}} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="CHANNELCODE">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Channel Code </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row.CHANNELCODE}} </mat-cell>
+                </ng-container>
+
+    
+
+
+                <!-- Channel Column -->
+                <ng-container matColumnDef="STATUS">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                  <mat-cell *matCellDef="let row" ><span [ngClass]="row.STATUS === 'Y' ? 'active-status' : 'inactive-status'">{{row.STATUS==="Y"? "Active":"In-Active"}}</span> </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="CHANNELID">  
+                  <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                  <mat-cell *matCellDef="let row"><div class="d-flex">
+                    <span (click)="updatecategory(row)"><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                    </div></mat-cell>
+                  <td mat-footer-cell *matFooterCellDef></td>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+              </mat-table>
+              <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+              showFirstLastButtons></mat-paginator>
+  
+            <mat-paginator *ngIf="dataSource?.data?.length > 20 || showpaging" style-paginator length="999999" pageSize="10"
+              [showTotalPages]="3" [pageSizeOptions]="[10]" showFirstLastButtons>
+            </mat-paginator>
+            </div>
+          </div>
+        </div>
+  </div>
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{AddEditFlag=="Add"?"Add":"Update"}} Channel</h5>
+          <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form [formGroup]="AddCategoryForm" >
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label">Channel Name <sup>*</sup></label>
+              <input  formControlName="CategoryName" type="text" class="form-control"  [ngStyle]="{'border-color': this.getCategoryName?.invalid &&  this.getCategoryName?.touched?'#ed2626':'#E0E2E7'}" >
+            </div>
+            <div class="invalidform" *ngIf="getCategoryName?.invalid && SubmCategory">
+              <span *ngIf="getCategoryName?.errors?.['required']">
+                Channel Name Is Required.
+              </span>
+            </div>
+            <div class="form-group mt-2 mb-3">
+              <label class="form-label">Channel Code <sup>*</sup></label>
+              <input  formControlName="CategoryCode" type="text" class="form-control" [ngStyle]="{'border-color': this.getCatgoryCodeF?.invalid &&  this.getCatgoryCodeF?.touched?'#ed2626':'#E0E2E7'}" >
+            </div>
+            <div class="invalidform" *ngIf="getCatgoryCodeF?.invalid && SubmCategory">
+              <span *ngIf="getCatgoryCodeF?.errors?.['required']">
+                Channel Code Is Required.
+              </span>
+            </div>
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label d-block w-100">IsActive</label>
+              <input formControlName="Status" type="checkbox" class="checkbox">
+            </div>
+      
+          </div>
+          
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Add'" (click)="onAddCategorySubmit()">{{AddEditFlag}}</button>
+            <button type="submit" class="btn btn-primary mw-100" *ngIf="AddEditFlag==='Update'" (click)="Update()">{{AddEditFlag}}</button>
+            <button id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+              data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+    <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+  </div>

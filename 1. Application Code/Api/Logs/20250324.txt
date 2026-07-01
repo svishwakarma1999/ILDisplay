@@ -1,0 +1,14 @@
+getNewDisplayUsers-Log	DisplayController.cs-Event	20250324 03:23:02 PM	
+An error occurred while sending the request.Stack -    at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()
+   at DisplayTrackingSystem.Controllers.DisplayController.<getNewDisplayUsers>d__50.MoveNext() in D:\Debugbook\LG\DisplayTrackingSystem\Api\LGDisplayTracking\API\Controllers\DisplayController.cs:line 1511
+
+
+getNewDisplayUsers-Log	DisplayController.cs-Event	20250324 03:24:00 PM	
+An error occurred while sending the request.Stack -    at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()
+   at DisplayTrackingSystem.Controllers.DisplayController.<getNewDisplayUsers>d__50.MoveNext() in D:\Debugbook\LG\DisplayTrackingSystem\Api\LGDisplayTracking\API\Controllers\DisplayController.cs:line 1511
+
+

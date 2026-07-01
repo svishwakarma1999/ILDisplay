@@ -1,0 +1,168 @@
+
+<div class="jumbotron">
+  <div class="d-flex align-items-center justify-content-between p-2">
+    <div class="pageheading">Model</div>
+    <div>
+      <button class="btn btn-primary export-btn" (click)="ExcelExport()">Export Excel</button>
+      <button class="btn btn-primary mx-2" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="Reset()">Add Model</button>
+    </div>
+  </div>
+  <div class="search-filters mx-3 py-3">
+    <form [formGroup]="FilterForm" (ngSubmit)="OnSearchGrid()">
+      <div class="row m-0">
+        <div class="col-md-4">
+          <label class="form-label">Product Name</label>
+          <ng-select [items]="searchProductDropdown"
+          [searchFn]="customSearchFn"
+          bindLabel="VALUE"
+          bindValue="ID"
+          placeholder="All"
+          formControlName="searchProduct" [clearable]="true">
+          </ng-select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Status</label>
+          <ng-select [items]="Status"
+          [searchFn]="customSearchFn"
+          bindLabel="VALUE"
+          bindValue="ID"
+          placeholder="All"
+          formControlName="Status" [clearable]="true">
+          </ng-select>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-primary search-button">Search</button>
+          <button type="submit" class="btn btn-primary search-button cancel-btn ms-2" (click)="clear()">Clear</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="search-filters mx-3">
+    <div class="col-md-12 p-0  grid-details">
+          <div class="example-header">
+            <mat-form-field>
+              <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+            </mat-form-field>
+          </div>
+          <div   class="example-container mat-elevation-z8">
+            <mat-table [dataSource]="dataSource" matSort>
+              <!-- Branch Column -->
+              <ng-container matColumnDef="PRODUCTNAME">
+                <mat-header-cell  *matHeaderCellDef mat-sort-header>Product</mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.PRODUCTNAME}} </mat-cell>
+              </ng-container>
+
+           
+              <!-- Channel Column -->
+              <ng-container matColumnDef="MODEL">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Model No</mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.MODEL}} </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="SIZE_CAPACITY">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Size/Capacity</mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row.SIZE_CAPACITY}} </mat-cell>
+              </ng-container>
+
+              <!-- Channel Column -->
+              <ng-container matColumnDef="STATUS">
+                <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                <mat-cell *matCellDef="let row" ><span [ngClass]="row.STATUS === 'Y' ? 'active-status' : 'inactive-status'">{{row.STATUS==="Y"? "Active":"In-Active"}}</span> </mat-cell>
+              </ng-container>
+              <ng-container matColumnDef="MODEL_CODE">
+                <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                <mat-cell *matCellDef="let row"><div class="d-flex">
+                  <span (click)="editModelNo(row)"><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                  </div></mat-cell>
+                <td mat-footer-cell *matFooterCellDef></td>
+              </ng-container>
+
+              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+              <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+            </mat-table>
+
+            <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.data?.length <= 20" conf
+                showFirstLastButtons></mat-paginator>
+    
+                <mat-paginator [pageSizeOptions]="[10]" *ngIf="dataSource?.filteredData.length > 20 || showpaging" style-paginator length="dataSource?.filteredData.length" pageSize="10"
+                  [showTotalPages]="3" showFirstLastButtons>
+                </mat-paginator>
+          </div>
+        </div>
+      </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">{{AddFlag=="Add"?"Add":"Update"}} Model</h5>
+        <button type="button" class="close" aria-label="Close" data-bs-dismiss="modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form [formGroup]="AddForm" >
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6  mobile-mt-10">
+              <label class="form-label">Product<sup>*</sup></label>
+              <ng-select [items]="AddProductDropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="Select Product"
+              formControlName="Product" [clearable]="true">
+              </ng-select>
+           
+            <div class="invalidform" *ngIf="ProductF?.invalid && SubmCategory">
+              <span *ngIf="ProductF?.errors?.['required']">
+                Product Name Is Required.
+              </span>
+            </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Size/Capacity<sup>*</sup></label>
+              <input formControlName="Size_cap" type="text" class="form-control" placeholder="Enter Size/Capacity" [ngStyle]="{'border-color': this.Size_capF?.invalid &&  this.Size_capF?.touched?'#ed2626':'#E0E2E7'}" >
+  
+            <div class="invalidform" *ngIf="Size_capF?.invalid && SubmCategory">
+              <span *ngIf="Size_capF?.errors?.['required']">
+                Size/Capacity  Name Is Required.
+              </span>
+            </div>
+            </div> 
+            <div class="col-md-6 ">
+              <label class="form-label">Model No<sup>*</sup></label>
+              <input formControlName="ModelNo" type="text" class="form-control" placeholder="Enter Model Number " [ngStyle]="{'border-color': this.modelNoF?.invalid &&  this.modelNoF?.touched?'#ed2626':'#E0E2E7'}" >
+  
+            <div class="invalidform" *ngIf="modelNoF?.invalid && SubmCategory">
+              <span *ngIf="modelNoF?.errors?.['required']">
+                Model No Is Required.
+              </span>
+            </div>
+              <div *ngIf="modelNoF?.hasError('noSpecialChars')">Special characters are not allowed.</div>
+            </div>  
+
+          
+
+            <div class="col-md-6 mt-3">
+              <label class="form-label d-block w-100">IsActive</label>
+              <input formControlName="User_flag" type="checkbox" class="checkbox">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button  type="submit" class="btn btn-primary mw-100" *ngIf="AddFlag==='Add'" (click)="AddModel()">{{AddFlag}}</button>
+          <button  type="submit" class="btn btn-primary mw-100" *ngIf="AddFlag==='Update'" (click)="UpdateEId()">{{AddFlag}}</button>
+          <button  id="myButton" type="button" class="btn btn-primary mw-100 cancel-btn"
+            data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>

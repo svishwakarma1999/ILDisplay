@@ -1,0 +1,35 @@
+<div class="container ">
+  <div class="container-fluid p-0">
+    <div class="d-flex align-items-center justify-content-between pt-2">
+      <div class="pageheading">Sell In Data</div>
+    </div>
+    <div class="search-filters">
+      <form [formGroup]="searchSaleInOutReportForm" (ngSubmit)="OnSearchGridData()">
+        <div class="row m-0 p-0">
+          <div class="col-md-3">
+            <label class="form-label">Date</label>
+            <input formControlName="saveDate" type="date" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Are you keep the file in location?</label>
+            <div class="d-flex align-items-center mt-1">
+              <span class="d-flex align-items-center me-4">
+                <input formControlName="FlagValue" type="radio" name="FlagValue" value="yes" class="me-1"> Yes
+              </span>
+              <span class="d-flex align-items-center">
+                <input formControlName="FlagValue" type="radio" name="FlagValue" value="No" class="me-1"> No
+              </span>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-primary search-button">Save</button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+<div class="d-flex justify-content-center loaderDiv" *ngIf="loading">
+  <mat-spinner color="warn" [diameter]="60">Loading...</mat-spinner>
+</div>

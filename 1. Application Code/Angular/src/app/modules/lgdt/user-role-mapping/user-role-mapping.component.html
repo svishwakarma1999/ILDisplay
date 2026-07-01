@@ -1,0 +1,143 @@
+<div class="container">
+  <div class="container-fluid p-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="pageheading">User Role Mapping</div>
+      <div>
+        <button class="AddbulkPolicy mx-1 btn btn-primary export-btn">Excel Export</button>
+      </div>
+    </div>
+      <div class="search-filters">
+        <form [formGroup]="UserrolemappingSearchForm" (ngSubmit)="OnSearchGridData()">
+          <div class="row m-0 py-2">
+            <div class="col-md-3">
+                <label class="form-label">Select Type</label>
+                <div class="mt-2">
+                  <input type="radio" name="partnertype" value="internal" checked (click)="internal()"> Internal
+                  <input type="radio" name="partnertype" value="external" class="ms-3" (click)="external()"> External
+                </div>
+              </div>
+              <div class="col-md-3" *ngIf="InternalType">
+                <label class="form-label">User Type</label>
+                <ng-select [items]="UserTypedropdown"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select Role"
+                formControlName="usertype" [clearable]="true">
+                </ng-select>
+              </div>
+              <div class="col-md-3" *ngIf="Externaltype">
+                <label class="form-label">Partner Type</label>
+              
+                <ng-select [items]="UserTypedropdown"
+                [searchFn]="customSearchFn"
+                bindLabel="VALUE"
+                bindValue="ID"
+                placeholder="Select partnerType"
+                formControlName="Partner" [clearable]="true">
+                </ng-select>
+              </div>
+            <div class="col-md-2">
+
+              <label class="form-label">Search In</label>
+              <!-- <select formControlName="SearchIn" class="form-control">
+                <option value="">All</option>
+                <option [value]="item?.id" *ngFor="let item of UserTypedropdown">{{item?.value}}
+                </option>
+              </select> -->
+              <ng-select [items]="UserTypedropdown"
+              [searchFn]="customSearchFn"
+              bindLabel="VALUE"
+              bindValue="ID"
+              placeholder="All"
+              formControlName="SearchIn" [clearable]="true">
+              </ng-select>
+            </div>
+            <div class="col-md-2">
+
+              <label class="form-label">Search for</label>
+              <input formControlName="Searchfor" type="text" class="form-control" placeholder="Enter UserType " />
+            </div>
+
+
+
+
+            <div class="col-md-2">
+
+                <button type="submit" class="btn btn-primary search-button">Search</button>
+
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+
+
+      <div class="search-filters">
+        <div class="col-md-12 p-0  grid-details">
+              <div class="example-header">
+                <mat-form-field>
+                  <input matInput #searchText (input)="applyFilter(searchText.value)" placeholder="Filter">
+                </mat-form-field>
+              </div>
+              <div class="example-container mat-elevation-z8">
+                <mat-table [dataSource]="dataSource" matSort>
+                  <!-- Branch Column -->
+                  <ng-container matColumnDef="SNO">
+                    <mat-header-cell  *matHeaderCellDef mat-sort-header>S.No.</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.HEADER_CODE}} </mat-cell>
+                  </ng-container>
+
+
+                    <!-- Branch Type Column -->
+                    <ng-container matColumnDef="USER">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>User</mat-header-cell>
+                      <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                    </ng-container>
+
+                       <!-- Channel Column -->
+                  <ng-container matColumnDef="TYPE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Type</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.GTM_CODE}} </mat-cell>
+                  </ng-container>
+
+                  <!-- Branch Type Column -->
+                  <ng-container matColumnDef="ROLE">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Role</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.BILL_TO_CODE}} </mat-cell>
+                  </ng-container>
+
+
+                  <!-- Channel Column -->
+                  <ng-container matColumnDef="STATUS">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+                    <mat-cell *matCellDef="let row"> {{row.PRODUCT_ID}} </mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="ID">
+                    <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+                    <mat-cell *matCellDef="let row"><div class="d-flex">
+                      <span><img src="../assets/images/pen.png" class="cursor-pointer"></span>
+                      </div></mat-cell>
+                    <td mat-footer-cell *matFooterCellDef></td>
+                  </ng-container>
+
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                  <!-- <mat-footer-row *matFooterRowDef="['id']"></mat-footer-row> -->
+                </mat-table>
+
+                <mat-paginator [pageSizeOptions]="[10]"></mat-paginator>
+              </div>
+            </div>
+          </div>
+
+    </div>
+  </div>
+
+
+
+
+
